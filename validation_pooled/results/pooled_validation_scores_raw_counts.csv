@@ -1,0 +1,8 @@
+analysis,TP,FP,FN,TN,n
+v13 on v11e: all 200,64,24,4,108,200
+v13 on v11e: drop 8 rule-design-flagged,62,24,1,105,192
+v12 W201-W400 on v11e: all 200,87,14,4,95,200
+v12 W201-W400 on v11e: drop W342,86,14,4,95,199
+pooled 400 on v11e: all,151,38,8,203,400
+pooled on v11e: drop W342,150,38,8,203,399
+pooled on v11e: drop W342 + 8 v13 flagged,148,38,5,200,391

@@ -1,0 +1,127 @@
+analysis,measure,weighting,n,statistic,estimate,ci_low,ci_high
+main (all rows),WHR,unweighted,200,sensitivity,0.9705882352941176,0.931022509578544,1.0
+main (all rows),WHR,unweighted,200,specificity,0.6060606060606061,0.5664335664335665,0.6456692913385826
+main (all rows),WHR,unweighted,200,PPV,0.559322033898305,0.4830508474576271,0.6271186440677966
+main (all rows),WHR,unweighted,200,NPV,0.975609756097561,0.9390243902439024,1.0
+main (all rows),WHR,unweighted,200,agreement,0.73,0.685,0.77
+main (all rows),WHR,unweighted,200,kappa,0.48940998487140697,0.409338083630227,0.5620715917745621
+main (all rows),WHR,unweighted,200,prevalence,0.34,0.295,0.385
+main (all rows),WHR,weighted (project-years),200,sensitivity,0.9539383925002388,0.8666329547526934,1.0
+main (all rows),WHR,weighted (project-years),200,specificity,0.9795826041863218,0.9692542333839376,0.9882601358811426
+main (all rows),WHR,weighted (project-years),200,PPV,0.7674091351323953,0.6470760877087661,0.867626906025984
+main (all rows),WHR,weighted (project-years),200,NPV,0.9966904218381324,0.9900970257849346,1.0
+main (all rows),WHR,weighted (project-years),200,agreement,0.9778911150410068,0.9666503752547227,0.9875697933983164
+main (all rows),WHR,weighted (project-years),200,kappa,0.8387810864209232,0.7488036468371928,0.9124061850678187
+main (all rows),WHR,weighted (project-years),200,prevalence,0.06595988077235651,0.05479286257336183,0.07654557745686225
+main (all rows),WHR,weighted (dollars),200,sensitivity,0.9878292982013124,0.9575004735956274,1.0
+main (all rows),WHR,weighted (dollars),200,specificity,0.9789494956795713,0.9519591967642759,0.9909250493379563
+main (all rows),WHR,weighted (dollars),200,PPV,0.6982496235189792,0.5252706400455627,0.8448150002612979
+main (all rows),WHR,weighted (dollars),200,NPV,0.9993873214696313,0.9974738926491363,1.0
+main (all rows),WHR,weighted (dollars),200,agreement,0.9793667901103502,0.9544180909385607,0.9907997190845336
+main (all rows),WHR,weighted (dollars),200,kappa,0.8075764365696223,0.6684922285925597,0.9063766758054036
+main (all rows),WHR,weighted (dollars),200,prevalence,0.04699366114924459,0.02338134572460588,0.09616113375260919
+main (all rows),CV-WHR,unweighted,200,sensitivity,1.0,1.0,1.0
+main (all rows),CV-WHR,unweighted,200,specificity,0.8833333333333333,0.851063829787234,0.9142857142857143
+main (all rows),CV-WHR,unweighted,200,PPV,0.4878048780487805,0.34126016260162606,0.6341463414634146
+main (all rows),CV-WHR,unweighted,200,NPV,1.0,1.0,1.0
+main (all rows),CV-WHR,unweighted,200,agreement,0.895,0.86,0.925
+main (all rows),CV-WHR,unweighted,200,kappa,0.6022727272727274,0.4516242625494184,0.7337593184238552
+main (all rows),CV-WHR,unweighted,200,prevalence,0.1,0.07,0.13
+main (all rows),CV-WHR,weighted (project-years),200,sensitivity,1.0,1.0,1.0
+main (all rows),CV-WHR,weighted (project-years),200,specificity,0.9964375999934711,0.9953849170265775,0.9974857456149867
+main (all rows),CV-WHR,weighted (project-years),200,PPV,0.49609187244069425,0.3462484369502784,0.6451068047824441
+main (all rows),CV-WHR,weighted (project-years),200,NPV,1.0,1.0,1.0
+main (all rows),CV-WHR,weighted (project-years),200,agreement,0.9964500501739383,0.9953961825269478,0.9974971653603685
+main (all rows),CV-WHR,weighted (project-years),200,kappa,0.6616027019663986,0.5126273393102994,0.7830772985953482
+main (all rows),CV-WHR,weighted (project-years),200,prevalence,0.00349488559514107,0.002441017948150751,0.004548753242131389
+main (all rows),CV-WHR,weighted (dollars),200,sensitivity,1.0,1.0,1.0
+main (all rows),CV-WHR,weighted (dollars),200,specificity,0.9967105855245855,0.9931570903564483,0.998519271408332
+main (all rows),CV-WHR,weighted (dollars),200,PPV,0.5016097612557283,0.303021346258548,0.7045472731249203
+main (all rows),CV-WHR,weighted (dollars),200,NPV,1.0,1.0,1.0
+main (all rows),CV-WHR,weighted (dollars),200,agreement,0.9967214397346353,0.9931881128192916,0.9985239331516556
+main (all rows),CV-WHR,weighted (dollars),200,kappa,0.666630895792396,0.46402580692343015,0.8259217791720037
+main (all rows),CV-WHR,weighted (dollars),200,prevalence,0.003299739248737391,0.0014485126785069298,0.006989686120115455
+main (all rows),CV,unweighted,200,sensitivity,1.0,1.0,1.0
+main (all rows),CV,unweighted,200,specificity,0.821656050955414,0.7791411042944786,0.8609271523178808
+main (all rows),CV,unweighted,200,PPV,0.6056338028169014,0.49295774647887325,0.7083333333333334
+main (all rows),CV,unweighted,200,NPV,1.0,1.0,1.0
+main (all rows),CV,unweighted,200,agreement,0.86,0.82,0.895
+main (all rows),CV,unweighted,200,kappa,0.6645501377740505,0.5562853507545665,0.7566063977746871
+main (all rows),CV,unweighted,200,prevalence,0.215,0.175,0.25
+main (all rows),CV,weighted (project-years),200,sensitivity,1.0,1.0,1.0
+main (all rows),CV,weighted (project-years),200,specificity,0.9431277681024252,0.9252136030098971,0.9630127575294354
+main (all rows),CV,weighted (project-years),200,PPV,0.4007684617994547,0.19662244826208733,0.6183324716544617
+main (all rows),CV,weighted (project-years),200,NPV,1.0,1.0,1.0
+main (all rows),CV,weighted (project-years),200,agreement,0.9452117159480407,0.9265578562132477,0.9651037910668074
+main (all rows),CV,weighted (project-years),200,kappa,0.548595769388797,0.3078347998447923,0.7464431599032227
+main (all rows),CV,weighted (project-years),200,prevalence,0.036642624635666046,0.01797457917000137,0.05653469975443282
+main (all rows),CV,weighted (dollars),200,sensitivity,1.0,1.0,1.0
+main (all rows),CV,weighted (dollars),200,specificity,0.9614463691929231,0.9192460086721943,0.9830697568217391
+main (all rows),CV,weighted (dollars),200,PPV,0.4906333197269049,0.19147651177003872,0.7424661830688778
+main (all rows),CV,weighted (dollars),200,NPV,1.0,1.0,1.0
+main (all rows),CV,weighted (dollars),200,agreement,0.9628268217462908,0.9222469453150405,0.9835659197646579
+main (all rows),CV,weighted (dollars),200,kappa,0.6410436570303611,0.30450694581119697,0.8402272697956896
+main (all rows),CV,weighted (dollars),200,prevalence,0.03580603238837474,0.010130327705602417,0.09355317062240552
+sensitivity: drop 8 rule-design-screened rows,WHR,unweighted,192,sensitivity,0.9841269841269841,0.9516129032258065,1.0
+sensitivity: drop 8 rule-design-screened rows,WHR,unweighted,192,specificity,0.6201550387596899,0.5820593722563653,0.6611570247933884
+sensitivity: drop 8 rule-design-screened rows,WHR,unweighted,192,PPV,0.5585585585585585,0.4864864864864865,0.6306306306306306
+sensitivity: drop 8 rule-design-screened rows,WHR,unweighted,192,NPV,0.9876543209876543,0.9629629629629629,1.0
+sensitivity: drop 8 rule-design-screened rows,WHR,unweighted,192,agreement,0.7395833333333334,0.6927083333333334,0.78125
+sensitivity: drop 8 rule-design-screened rows,WHR,unweighted,192,kappa,0.5057151683657708,0.42648845686512765,0.5809167446211413
+sensitivity: drop 8 rule-design-screened rows,WHR,unweighted,192,prevalence,0.328125,0.28125,0.3697916666666667
+sensitivity: drop 8 rule-design-screened rows,WHR,weighted (project-years),192,sensitivity,0.954250733409137,0.8683079400938802,1.0
+sensitivity: drop 8 rule-design-screened rows,WHR,weighted (project-years),192,specificity,0.9795526050518579,0.9689230249542633,0.9883490508179268
+sensitivity: drop 8 rule-design-screened rows,WHR,weighted (project-years),192,PPV,0.7670149193212052,0.6420129202288537,0.8680179485497274
+sensitivity: drop 8 rule-design-screened rows,WHR,weighted (project-years),192,NPV,0.9967161821086699,0.9901485463260099,1.0
+sensitivity: drop 8 rule-design-screened rows,WHR,weighted (project-years),192,agreement,0.9778853582388463,0.966535185881594,0.9875516663426609
+sensitivity: drop 8 rule-design-screened rows,WHR,weighted (project-years),192,kappa,0.8386615405099868,0.7481259600471769,0.9112118767461515
+sensitivity: drop 8 rule-design-screened rows,WHR,weighted (project-years),192,prevalence,0.06589420879823289,0.05512634751468206,0.07650235953709479
+sensitivity: drop 8 rule-design-screened rows,WHR,weighted (dollars),192,sensitivity,0.9882120428999942,0.9589613199243157,1.0
+sensitivity: drop 8 rule-design-screened rows,WHR,weighted (dollars),192,specificity,0.978977878943641,0.9518470302333565,0.9908744008720235
+sensitivity: drop 8 rule-design-screened rows,WHR,weighted (dollars),192,PPV,0.6982291163152926,0.5093851382519864,0.8436708538279768
+sensitivity: drop 8 rule-design-screened rows,WHR,weighted (dollars),192,NPV,0.9994076814115642,0.9976491610962124,1.0
+sensitivity: drop 8 rule-design-screened rows,WHR,weighted (dollars),192,agreement,0.9794110683011721,0.95421638675896,0.9908815770866551
+sensitivity: drop 8 rule-design-screened rows,WHR,weighted (dollars),192,kappa,0.807718070832591,0.6542525313720056,0.9041059135873436
+sensitivity: drop 8 rule-design-screened rows,WHR,weighted (dollars),192,prevalence,0.04691159476686355,0.023457399654277223,0.09311567088001471
+sensitivity: drop 8 rule-design-screened rows,CV-WHR,unweighted,192,sensitivity,1.0,1.0,1.0
+sensitivity: drop 8 rule-design-screened rows,CV-WHR,unweighted,192,specificity,0.8837209302325582,0.8539325842696629,0.9156626506024096
+sensitivity: drop 8 rule-design-screened rows,CV-WHR,unweighted,192,PPV,0.5,0.35,0.65
+sensitivity: drop 8 rule-design-screened rows,CV-WHR,unweighted,192,NPV,1.0,1.0,1.0
+sensitivity: drop 8 rule-design-screened rows,CV-WHR,unweighted,192,agreement,0.8958333333333334,0.8645833333333334,0.9270833333333334
+sensitivity: drop 8 rule-design-screened rows,CV-WHR,unweighted,192,kappa,0.6129032258064517,0.46020761245674763,0.7462235649546829
+sensitivity: drop 8 rule-design-screened rows,CV-WHR,unweighted,192,prevalence,0.10416666666666667,0.07291666666666667,0.13541666666666666
+sensitivity: drop 8 rule-design-screened rows,CV-WHR,weighted (project-years),192,sensitivity,1.0,1.0,1.0
+sensitivity: drop 8 rule-design-screened rows,CV-WHR,weighted (project-years),192,specificity,0.9964521512255126,0.9953994382843374,0.9974937295194848
+sensitivity: drop 8 rule-design-screened rows,CV-WHR,weighted (project-years),192,PPV,0.49711855508956954,0.3472146032532506,0.6451255556931884
+sensitivity: drop 8 rule-design-screened rows,CV-WHR,weighted (project-years),192,NPV,1.0,1.0,1.0
+sensitivity: drop 8 rule-design-screened rows,CV-WHR,weighted (project-years),192,agreement,0.996464550722656,0.9954106684934456,0.9975050966577305
+sensitivity: drop 8 rule-design-screened rows,CV-WHR,weighted (project-years),192,kappa,0.6625248213554269,0.5136932191974581,0.7830913090353472
+sensitivity: drop 8 rule-design-screened rows,CV-WHR,weighted (project-years),192,prevalence,0.003494933953386891,0.00244105172417654,0.004535479888461352
+sensitivity: drop 8 rule-design-screened rows,CV-WHR,weighted (dollars),192,sensitivity,1.0,1.0,1.0
+sensitivity: drop 8 rule-design-screened rows,CV-WHR,weighted (dollars),192,specificity,0.9967139618656665,0.9929314265353726,0.9984496688657348
+sensitivity: drop 8 rule-design-screened rows,CV-WHR,weighted (dollars),192,PPV,0.5018908600756024,0.29942497033554066,0.701898712503848
+sensitivity: drop 8 rule-design-screened rows,CV-WHR,weighted (dollars),192,NPV,1.0,1.0,1.0
+sensitivity: drop 8 rule-design-screened rows,CV-WHR,weighted (dollars),192,agreement,0.9967248059879552,0.9929624518513396,0.9984560203090902
+sensitivity: drop 8 rule-design-screened rows,CV-WHR,weighted (dollars),192,kappa,0.6668814121367133,0.45857114785143976,0.8237872709544845
+sensitivity: drop 8 rule-design-screened rows,CV-WHR,weighted (dollars),192,prevalence,0.0033000597818163883,0.0015188589025144216,0.0069787361498418405
+sensitivity: drop 8 rule-design-screened rows,CV,unweighted,192,sensitivity,1.0,1.0,1.0
+sensitivity: drop 8 rule-design-screened rows,CV,unweighted,192,specificity,0.8187919463087249,0.7770700636942676,0.8591549295774648
+sensitivity: drop 8 rule-design-screened rows,CV,unweighted,192,PPV,0.6142857142857143,0.5,0.7142857142857143
+sensitivity: drop 8 rule-design-screened rows,CV,unweighted,192,NPV,1.0,1.0,1.0
+sensitivity: drop 8 rule-design-screened rows,CV,unweighted,192,agreement,0.859375,0.8177083333333334,0.8958333333333334
+sensitivity: drop 8 rule-design-screened rows,CV,unweighted,192,kappa,0.6693033937228885,0.5596330275229359,0.7605985037406484
+sensitivity: drop 8 rule-design-screened rows,CV,unweighted,192,prevalence,0.22395833333333334,0.18229166666666666,0.2604166666666667
+sensitivity: drop 8 rule-design-screened rows,CV,weighted (project-years),192,sensitivity,1.0,1.0,1.0
+sensitivity: drop 8 rule-design-screened rows,CV,weighted (project-years),192,specificity,0.9431420543302713,0.9257711969545974,0.9652188230303221
+sensitivity: drop 8 rule-design-screened rows,CV,weighted (project-years),192,PPV,0.400832246528841,0.20310120323433015,0.6418599666587281
+sensitivity: drop 8 rule-design-screened rows,CV,weighted (project-years),192,NPV,1.0,1.0,1.0
+sensitivity: drop 8 rule-design-screened rows,CV,weighted (project-years),192,agreement,0.9452255075190553,0.9271494053232352,0.9672596890441284
+sensitivity: drop 8 rule-design-screened rows,CV,weighted (project-years),192,kappa,0.5486651603449613,0.3165340882622439,0.7650778755088364
+sensitivity: drop 8 rule-design-screened rows,CV,weighted (project-years),192,prevalence,0.03664313165456593,0.01856702945874596,0.05867731317963902
+sensitivity: drop 8 rule-design-screened rows,CV,weighted (dollars),192,sensitivity,1.0,1.0,1.0
+sensitivity: drop 8 rule-design-screened rows,CV,weighted (dollars),192,specificity,0.9614463066237131,0.9215505082021896,0.9830864498817309
+sensitivity: drop 8 rule-design-screened rows,CV,weighted (dollars),192,PPV,0.4906580907065077,0.19352276727689932,0.7547209853279104
+sensitivity: drop 8 rule-design-screened rows,CV,weighted (dollars),192,NPV,1.0,1.0,1.0
+sensitivity: drop 8 rule-design-screened rows,CV,weighted (dollars),192,agreement,0.9628268955133119,0.9246283155917316,0.9835023244489725
+sensitivity: drop 8 rule-design-screened rows,CV,weighted (dollars),192,kappa,0.6410656195443193,0.3100492307641366,0.8460910633279914
+sensitivity: drop 8 rule-design-screened rows,CV,weighted (dollars),192,prevalence,0.03580951054738761,0.009789121278620864,0.09458989499236112

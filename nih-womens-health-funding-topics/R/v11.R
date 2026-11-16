@@ -27,10 +27,13 @@
 #'         future-application sentences (none in the title or an aim sentence, < 5 mentions), or
 #'         when it has a single strong CV mention outside the title and aims; blood-brain-barrier
 #'         injury and white-matter lesions are not CV on their own (blanked before counting).
+#'   E   (v11e, 2026-11-14) one Tier A condition added to the female-predominant list:
+#'         DDX3X syndrome (DDX3X only in a syndrome / intellectual-disability / neurodevelopmental
+#'         context; plain DDX3X gene or protein mentions do not count). Same Tier A rule as switch A/B.
 #' Sourced by R/00_setup.R after R/v10.R.
 
 .v11_env <- Sys.getenv("WHR_V11_RULES", "all")
-V11_ALL <- c("A", "B", "Cw", "Ct", "Cv", "D1", "D2", "D3", "D4", "D5", "D6")
+V11_ALL <- c("A", "B", "Cw", "Ct", "Cv", "D1", "D2", "D3", "D4", "D5", "D6", "E")
 V11 <- if (.v11_env == "all") V11_ALL else if (.v11_env %in% c("none", "")) character(0) else {
   s <- strsplit(.v11_env, ",", fixed = TRUE)[[1]]; unique(unlist(lapply(s, function(k) if (k == "C") c("Cw", "Ct", "Cv") else if (k == "D") paste0("D", 1:6) else k)))
 }
@@ -84,6 +87,8 @@ V11_FP <- data.table::rbindlist(list(
   list(name = "pop",       tier = "A", set = "new", pattern = r"---(\bpelvic organ prolapse|\buterine prolapse|\bvaginal (?:vault )?prolapse)---"),
   list(name = "inoca",     tier = "A", set = "new", pattern = r"---(\bcoronary microvascular (?:dysfunction|disease)|\bmicrovascular angina|\binoca\b|\bischemia with no(?:n-?)? ?obstructive coronary)---"),
   list(name = "minoca",    tier = "A", set = "new", pattern = r"---(\bminoca\b|\bmyocardial infarction with no(?:n-?)? ?obstructive)---"),
+  # ---- v11e addition (switch E) ----------------------------------------------------------------
+  list(name = "ddx3x",     tier = "A", set = "v11e", pattern = r"---(\bddx3x[- ](?:syndrome|related (?:disorders?|syndrome|neurodevelopmental disorders?|intellectual disabilit\w*))|\bddx3x\b[^.;]{0,80}\b(?:intellectual disabilit\w*|neurodevelopmental (?:disorders?|diseases?|disabilit\w*|conditions?|syndromes?)|developmental delay|autism|asd|id)\b|\b(?:intellectual disabilit\w*|neurodevelopmental (?:disorders?|diseases?|disabilit\w*|conditions?|syndromes?)|developmental delay|autism|asd)\b[^.;]{0,80}\bddx3x\b)---"),
   list(name = "hfpef",     tier = "B", set = "new", pattern = r"---(\bhfpef\b|\bheart failure with preserved ejection fraction)---"),
   list(name = "ipv",       tier = "B", set = "new", pattern = r"---(\bintimate partner violence|\bpartner violence|\bdomestic violence)---")
 ))
@@ -202,6 +207,7 @@ v11_assign_tiers <- function(X) {
       tierA <- c(setdiff(tierA, c("cfs_raw", "uro_raw")), setdiff(V11_FP[tier == "A" & set == "new"]$name, "uro"))
       tierB <- c(tierB, V11_FP[tier == "B" & set == "new"]$name)
     }
+    if (v11_on("E")) tierA <- c(tierA, V11_FP[tier == "A" & set == "v11e"]$name)   # v11e: DDX3X syndrome
     if (!v11_on("A")) {   # B alone: new terms on top of the v10 rule (pooled count, >= 3 or title)
       fpA <- (X$fpred >= 3 | X$t_fpred) | Reduce(`|`, lapply(setdiff(tierA, V11_FP[set == "old"]$name), central))
       fpB <- Reduce(`|`, lapply(V11_FP[tier == "B" & set == "new"]$name, central)) & focus

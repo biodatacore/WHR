@@ -53,6 +53,10 @@ WHR_V11_SUB <- "Other female-predominant (SCAD, PAH, POTS, GI, thyroid, pain, va
 if (v11_on("B")) WHR_TOPICS <- data.table::rbindlist(list(WHR_TOPICS, list(group = "4 Female-predominant conditions", subtopic = WHR_V11_SUB,
   pattern = r"---(spontaneous coronary artery dissection|takotsubo|tako-tsubo|pulmonary arterial hypertension|postural (?:orthostatic )?tachycardia syndrome|autoimmune hepatitis|gallstone|cholelithiasis|microscopic colitis|collagenous colitis|lymphocytic colitis|idiopathic intracranial hypertension|pseudotumou?r cerebri|complex regional pain syndrome|raynaud|giant[- ]cell arteritis|polymyalgia rheumatica|lichen sclerosus|pelvic organ prolapse|myalgic encephalomyelitis|chronic fatigue syndrome)---")))
 
+# v11e (E): DDX3X syndrome joins the same "other female-predominant" subtopic.
+if (v11_on("B") && v11_on("E")) WHR_TOPICS[subtopic == WHR_V11_SUB, pattern := paste0(pattern, "|",
+  r"---(\bddx3x[- ](?:syndrome|related (?:disorders?|syndrome|neurodevelopmental disorders?|intellectual disabilit\w*))|\bddx3x\b[^.;]{0,80}\b(?:intellectual disabilit\w*|neurodevelopmental (?:disorders?|diseases?|disabilit\w*|conditions?|syndromes?)|developmental delay|autism|asd|id)\b|\b(?:intellectual disabilit\w*|neurodevelopmental (?:disorders?|diseases?|disabilit\w*|conditions?|syndromes?)|developmental delay|autism|asd)\b[^.;]{0,80}\bddx3x\b)---")]
+
 #' Subtopics needing only one hit anywhere.
 WHR_SUB_ONE <- c("Endometriosis / adenomyosis", "Gestational diabetes", "Hypertensive disorders of pregnancy", "Intimate partner violence / sexual assault", "Ovarian cancer", "PCOS", "Uterine / endometrial cancer", "Uterine fibroids")
 WHR_OTHER <- "7 Other / general women's health"

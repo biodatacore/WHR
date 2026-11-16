@@ -5,6 +5,7 @@ data/*
 *.rds
 *.csv
 !tests/expected_values.csv
+!tests/expected_values_v11c.csv
 # de-identified replication data ARE committed (see data/README.md)
 !data/README.md
 !data/shipped/

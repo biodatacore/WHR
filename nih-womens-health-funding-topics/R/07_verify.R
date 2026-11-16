@@ -10,7 +10,7 @@
 #' OUTPUTS  out_dir/verification_report.csv
 
 source("R/00_setup.R")
-E <- fread("tests/expected_values.csv")
+E <- fread(Sys.getenv("WHR_EXPECTED", "tests/expected_values.csv"))   # WHR_EXPECTED=tests/expected_values_v11c.csv checks the v11c values
 files <- Sys.glob(out_path("key_numbers_*.csv"))
 if (!length(files)) stop("No key_numbers_*.csv in ", CONFIG$out_dir, ": run the pipeline first (Rscript R/run_all.R).")
 K <- rbindlist(lapply(files, fread))

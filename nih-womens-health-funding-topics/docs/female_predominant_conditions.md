@@ -4,6 +4,8 @@ One count column per condition in the WHR feature tables (`fp_<name>`, title fla
 
 v11b (switches D1, D2): pulmonary arterial hypertension, irritable bowel syndrome, binge-eating disorder, INOCA, MINOCA and coronary microvascular dysfunction (column `cmd`, any "coronary microvascular ..." phrase) count whenever they are a topic of the grant. One mention in the title or abstract is enough, including the acronyms PAH (with pulmonary-hypertension context) and IBS, and no women focus is needed. Men-only studies are never WHR (D5).
 
+v11e (switch E, total WHR only): DDX3X syndrome is a Tier A condition. Only syndrome, intellectual-disability or neurodevelopmental contexts count ("DDX3X syndrome", "DDX3X-related ...", or DDX3X within 80 characters of intellectual disability, neurodevelopmental disorder, developmental delay or autism); plain DDX3X gene or protein mentions do not.
+
 | Column | Condition | Tier | Female:male | Source | Added |
 |---|---|---|---|---|---|
 | `fp_lupus` | Systemic lupus erythematosus | A | ~9:1 | https://www.niams.nih.gov/health-topics/lupus | v10 list |
@@ -44,5 +46,6 @@ v11b (switches D1, D2): pulmonary arterial hypertension, irritable bowel syndrom
 | `fp_pop` | Pelvic floor disorders / pelvic organ prolapse | A | prolapse female-specific; ~25% of women | https://www.nichd.nih.gov/health/topics/pelvicfloor | v11 |
 | `fp_inoca` | INOCA / coronary microvascular dysfunction | A | majority women in angina-no-obstruction cohorts; worse outcomes | https://doi.org/10.1161/CIR.0000000000000564 | v11 |
 | `fp_minoca` | MINOCA | A | ~40-50% women (vs ~25% of MI) | https://doi.org/10.1161/CIR.0000000000000670 | v11 |
+| `fp_ddx3x` | DDX3X syndrome (DDX3X-related neurodevelopmental disorder) | A | occurs almost exclusively in females (de novo X-linked variants) | https://www.ncbi.nlm.nih.gov/books/NBK561282/ | v11e |
 | `fp_hfpef` | HFpEF | B (women/sex-differences focus) | ~55-65% women | https://www.nhlbi.nih.gov/health/heart-failure | v11 |
 | `fp_ipv` | Intimate partner violence (severe) | B (women/sex-differences focus) | severe IPV ~1 in 4 women vs 1 in 10 men; profound | https://www.cdc.gov/intimate-partner-violence/about/ | v11 |

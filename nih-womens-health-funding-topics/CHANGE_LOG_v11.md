@@ -48,3 +48,11 @@ Verification: the v11b expected values pass in clean copies run from the shipped
 
 ## v11c (2026-11-01): D3 softened (maternal-fetal protection)
 * D3 now keeps maternal-fetal grants. A grant is kept when it has at least 2 maternal-fetal protection terms (new column `mfprot`: preeclampsia/HDP, maternal-fetal medicine/network, MFMU, pregnancy complications, obstetric disease, pregnant women, ...) and those terms plus IUGR terms (`iugr`) outnumber birthweight/fetal-growth terms (`bw`). Only grants with purely fetal or offspring outcomes are excluded. No other rule changed.
+
+## v11e (2026-11-14): DDX3X syndrome (total WHR only)
+* Switch E (on by default, `WHR_V11_RULES=all`) adds one Tier A condition to the female-predominant list, with the same Tier A rule as switches A/B (a title hit, or 2 or more mentions in a women-focused grant; men-only studies never count).
+* `ddx3x`: DDX3X syndrome only. Matches "DDX3X syndrome", "DDX3X-related disorder/syndrome/neurodevelopmental disorder/intellectual disability", or DDX3X within 80 characters (same sentence) of intellectual disability, ID, neurodevelopmental disorder/disability, developmental delay, autism or ASD. Plain DDX3X gene or protein mentions do not count. No other condition was added.
+* Topics: DDX3X syndrome joins the existing "Other female-predominant" subtopic in topic group 4 (predominant category); the taxonomy is otherwise unchanged.
+* Shipped features gain `fp_ddx3x` and `t_fp_ddx3x`; shipped text adds the 17 newly classified WHR project-years (3 core projects, FY2019-2025, $6.29 million). WHR project-years FY2013-2026: 74,124 to 74,141. Pooled shares are unchanged at the reported precision (9.02% FY2013-15, 8.93% FY2023-25).
+* `tests/expected_values.csv` holds the v11e values (84/84). The v11c values are kept in `tests/expected_values_v11c.csv`; `WHR_V11_RULES=A,B,C,D WHR_EXPECTED=tests/expected_values_v11c.csv Rscript R/run_all.R` reproduces them (84/84).
+* The CV repository is unchanged (v11c rules, shipped data and expected values).

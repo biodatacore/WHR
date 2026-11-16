@@ -1,3 +1,29 @@
+# CHANGE_LOG — WHR pipeline v11e (2026-11-14; women's health research overall)
+
+No new raw data (FY2026 is still the RePORTER freeze of 2026-10-31). Only `nih-womens-health-funding-topics/` changes; the women's cardiovascular pipeline, its shipped data and its expected values stay at v11c.
+
+## Rule
+* **v11e (switch E).** DDX3X syndrome (DDX3X-related neurodevelopmental disorder, which occurs almost exclusively in females) is added as a Tier A female-predominant condition under the same rule as the other Tier A conditions (a title hit, or at least 2 mentions in a women-focused grant; men-only studies never qualify). Only syndrome, intellectual-disability or neurodevelopmental contexts count; plain DDX3X gene or protein mentions do not. It joins the "Other female-predominant" subtopic. `WHR_V11_RULES=A,B,C,D` reproduces v11c. Details: `nih-womens-health-funding-topics/CHANGE_LOG_v11.md` and `docs/female_predominant_conditions.md`.
+
+## Results
+
+| | v11c | v11e |
+|---|---|---|
+| Total WHR, FY2013-15 | 9.02% | 9.02% |
+| Total WHR, FY2023-25 | 8.93% | 8.93% |
+| Total WHR excl. 7 key award groups, FY2023-25 | 8.59% | 8.60% |
+| WHR project-years, FY2013-2026 | 74,124 | 74,141 |
+
+17 project-years (3 core projects, FY2019-2025, $6.29 million) are added and none removed. `data/shipped/` in `nih-womens-health-funding-topics/` adds the columns `fp_ddx3x`, `t_fp_ddx3x` and the text of the added project-years. `tests/expected_values.csv` holds the v11e values; the v11c values are kept in `tests/expected_values_v11c.csv`.
+
+## Validation
+* **v13 round** (`validation_v13/`): a second independent masked sample of 200 project-years (no project shared with any earlier round), drawn to test candidate condition rules. Of the candidates, only DDX3X syndrome was adopted.
+* **Pooled validation** (`validation_pooled/`): the v12 and v13 rounds scored on the v11e calls and pooled (each round keeps its own stratum weights and carries half the portfolio weight). Overall WHR, unweighted / weighted: sensitivity 95.0% / 78.3%, specificity 84.2% / 98.3%, PPV 79.9% / 82.6%, κ 0.77 / 0.78. Item W342 (v12) informed the DDX3X rule, and 8 v13 items were seen while candidate rules were designed; results without them are reported there.
+
+## Verification
+
+From a fresh clone with `data/shipped/` only: total WHR 84/84 (v11e values), women's CV 265/265 and `mortality_u55/check_u55.R` 32/32 pass; `WHR_V11_RULES=A,B,C,D WHR_EXPECTED=tests/expected_values_v11c.csv` reproduces the v11c total-WHR values 84/84.
+
 # CHANGE_LOG — WHR pipelines v11 to v11c (2026-11-01)
 
 No new raw data: FY2013-2025 are unchanged and FY2026 is still the RePORTER freeze of 2026-10-31. `data/shipped/` was rebuilt as the v11c cache because the new rules need new keyword-count columns. Every v10 rule is kept; the v11 rules sit behind `WHR_V11_RULES` (`all` by default; `none` reproduces v10 exactly; `A,B,C` reproduces v11 without the v11b/v11c topic decisions). Full rule text and file-by-file changes are in each folder's `CHANGE_LOG_v11.md` and `docs/female_predominant_conditions.md`.

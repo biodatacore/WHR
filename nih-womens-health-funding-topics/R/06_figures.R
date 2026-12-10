@@ -8,9 +8,10 @@
 #' Figure 2  Four stacked panels. A: predominant / profound / cross-cutting / unclassified
 #'           as % of WHR funding; B: predominant families as % of WHR; C: profound conditions
 #'           as % of WHR (CVD in red; autoimmune disease in place of osteoporosis under v10);
-#'           D: existing female-specific subtopics (female cancers, female-specific conditions,
-#'           osteoporosis) as % of WHR. Panel D uses the subtopic dollar split already stored
-#'           in whr_topics.rds; it does not add or retag topics.
+#'           D: two small multiples of the existing female-specific subtopics (female cancers;
+#'           female-specific conditions and osteoporosis), each with its own y-axis, as % of WHR.
+#'           Panel D uses the subtopic dollar split already stored in whr_topics.rds; it does
+#'           not add or retag topics.
 #' INPUTS   work_dir outputs of 03 and 05
 #' OUTPUTS  out_dir/Figure1.{png,pdf}, out_dir/Figure2_v3.{png,pdf},
 #'          out_dir/Figure2_v3_panelD.csv (values drawn in panel D)
@@ -117,34 +118,48 @@ panel <- function(spec, M, den, ylab, tag, gap) {
     labs(x = "Fiscal year", y = ylab, tag = tag) + theme_fig(250) +
     annotate("segment", x = 2012.6, xend = INC + 0.5, y = -Inf, yend = -Inf, linewidth = 0.4)
 }
-#' Panel D. spec rows are existing subtopic columns. A legend identifies every series;
-#' direct labels would stack on the many series near the baseline.
-panel_d <- function(spec, M, den, ylab, tag) {
-  labs <- vapply(spec, `[`, character(1), 2)
-  cols <- setNames(vapply(spec, `[`, character(1), 3), labs)
-  lts <- setNames(vapply(spec, `[`, character(1), 4), labs)
-  d <- rbindlist(lapply(spec, function(s) data.table(FY = y, v = 100 * M[, s[1]] / den, lab = s[2])))
-  d[, lab := factor(lab, levels = unique(labs))]
-  ggplot(d, aes(FY, v, colour = lab, linetype = lab)) +
+#' One facet of panel D. Own y-axis. End labels are repelled with `spread` so they do not
+#' overlap. `plot_in` is the line-panel height used to pick that gap. `show_tag` is FALSE on
+#' the lower facet; a white letter is still drawn so the left margin matches the facet above.
+panel_facet <- function(spec, M, den, ylab, title, plot_in, show_tag) {
+  d <- rbindlist(lapply(spec, function(s) data.table(
+    FY = y, v = 100 * M[, s[1]] / den, lab = s[2], col = s[3], lt = s[4],
+    hi = s[3] == RED || s[2] == "Menopause")))
+  e <- d[FY == max(y)]
+  ymax0 <- max(d$v) * 1.1
+  gap <- max(0.12, (22 / 72) * ymax0 / plot_in)
+  e[, ly := spread(v, gap)]
+  if (any(e$ly <= 0)) {
+    ord <- order(e$v); s <- pmax(e$v[ord], gap * 0.25)
+    for (it in 1:400) {
+      moved <- FALSE
+      for (i in 2:length(s)) if (s[i] - s[i - 1] < gap) { s[i] <- s[i - 1] + gap; moved <- TRUE }
+      if (!moved) break
+    }
+    ly2 <- numeric(nrow(e)); ly2[ord] <- s
+    set(e, j = "ly", value = ly2)
+  }
+  ymax <- max(ymax0, max(e$ly) + gap * 0.55)
+  e[, `:=`(x0 = max(y), x1 = INC + 0.5)]
+  ggplot(d, aes(FY, v, group = lab)) +
     annotate("rect", xmin = INC - 0.5, xmax = INC + 0.5, ymin = -Inf, ymax = Inf, fill = "grey92") +
-    geom_line(linewidth = 0.95) +
-    scale_colour_manual(values = cols, name = NULL) +
-    scale_linetype_manual(values = lts, name = NULL) +
-    guides(colour = guide_legend(ncol = 1, byrow = FALSE, override.aes = list(linewidth = 1.15)),
-           linetype = guide_legend(ncol = 1, byrow = FALSE)) +
+    geom_line(aes(colour = col, linetype = lt, linewidth = hi)) +
+    geom_segment(aes(x = x0, y = v, xend = x1, yend = ly, colour = col), data = e[abs(ly - v) > gap * 0.2], linewidth = 0.35, inherit.aes = FALSE) +
+    geom_text(aes(x = INC + 0.65, y = ly, label = lab), data = e, hjust = 0, colour = "black", size = 13 / .pt, family = FONT) +
+    scale_colour_identity() + scale_linetype_identity() +
+    scale_linewidth_manual(values = c(`FALSE` = 0.8, `TRUE` = 1.35), guide = "none") +
     scale_x_continuous(breaks = seq(2013, 2025, 2)) +
-    scale_y_continuous(limits = c(0, max(d$v) * 1.12), breaks = seq(0, 20, 5), expand = c(0, 0)) +
+    scale_y_continuous(limits = c(0, ymax), expand = c(0, 0)) +
     coord_cartesian(xlim = c(2012.6, 2026.5), expand = FALSE, clip = "off") +
-    labs(x = "Fiscal year", y = ylab, tag = tag) + theme_fig(8) +
-    theme(legend.position = "right", legend.justification = "top",
-          legend.key.width = unit(1.15, "cm"), legend.key.height = unit(0.38, "cm"),
-          legend.spacing.y = unit(1.5, "pt"), legend.box.margin = margin(0, 0, 0, 4),
-          legend.margin = margin(0, 0, 0, 0)) +
+    labs(x = "Fiscal year", y = ylab, title = title, tag = "D") + theme_fig(250) +
+    theme(plot.title = element_text(size = 15, family = FONT, colour = "black", face = "plain", hjust = 0, margin = margin(l = 2, b = 2)),
+          plot.tag = element_text(face = "bold", size = 18, family = FONT, colour = if (show_tag) "black" else "white", margin = margin(r = 14, b = 8, l = 2, t = 0))) +
     annotate("segment", x = 2012.6, xend = INC + 0.5, y = -Inf, yend = -Inf, linewidth = 0.4)
 }
 #' Figure 2: predominant vs profound categories (see 05_topics.R). A: the four categories as % of
 #' WHR funding that fiscal year; B: predominant families, % of WHR; C: profound conditions, % of
-#' WHR (CVD in red); D: female-specific subtopics already on the subtopic split, % of WHR.
+#' WHR (CVD in red); D: female cancers, and female-specific conditions with osteoporosis,
+#' each facet scaled to its own series, % of WHR.
 famcol <- function(cols) rowSums(T$fcs[, cols, drop = FALSE])
 FAM <- cbind(`Female cancers` = famcol(WHR_TOPICS[group == "3 Female cancers"]$subtopic),
              `Maternal health` = famcol(WHR_TOPICS[group == "2 Maternal / pregnancy health"]$subtopic),
@@ -159,37 +174,47 @@ spC <- list(c("Cardiovascular disease", "Cardiovascular disease", RED, "solid"),
 pA <- panel(spA, T$fcat, T$WT, "Share of WHR funding, %", "A", 6)
 pB <- panel(spB, FAM, T$WT, "Share of WHR funding, %", "B", 5)
 pC <- panel(spC, T$fcs, T$WT, "Share of WHR funding, %", "C", 0.9)
-# Existing subtopics only: female cancers (breast and each gynecologic cancer), every
-# subtopic in the female-specific group, and osteoporosis. Order is the pipeline group,
-# then the FY2025 share within the group. Display labels are shortened; the CSV keeps
-# the pipeline subtopic name.
-spD <- list(
-  c("Breast cancer", "Breast cancer", RED, "solid"),
-  c("Ovarian cancer", "Ovarian cancer", K, "dashed"),
-  c("Cervical cancer / HPV", "Cervical cancer / HPV", K, "dotted"),
-  c("Uterine / endometrial cancer", "Uterine / endometrial cancer", K, "dotdash"),
-  c("Gynecologic oncology networks (NRG/GOG) / gyn cancer general", "Gyn. oncology", K, "longdash"),
-  c("Infertility / ART / reproductive biology", "Infertility / ART", "grey25", "solid"),
-  c("Menopause / ovarian aging / hormone therapy", "Menopause", "grey25", "dashed"),
-  c("Vulvovaginal / pelvic floor / gyn conditions", "Vulvovaginal / pelvic", "grey25", "dotted"),
-  c("Contraception / family planning / abortion", "Contraception", "grey25", "dotdash"),
-  c("Uterine fibroids", "Uterine fibroids", G, "solid"),
-  c("Endometriosis / adenomyosis", "Endometriosis", G, "dashed"),
+# Panel D small multiples. Same subtopic dollars as before (T$fs / T$WT). Breast is red;
+# menopause is the darker solid line. Osteoporosis shares the female-specific scale.
+# plot_in is the line-panel height inside each facet viewport, for label spacing only.
+spD_can <- list(
+  c("Ovarian cancer", "Ovarian", K, "dashed"),
+  c("Cervical cancer / HPV", "Cervical/HPV", K, "dotted"),
+  c("Uterine / endometrial cancer", "Uterine/endometrial", G, "dotdash"),
+  c("Gynecologic oncology networks (NRG/GOG) / gyn cancer general", "Gyn oncology (general)", G, "dashed"),
+  c("Breast cancer", "Breast", RED, "solid"))
+spD_fs <- list(
+  c("Infertility / ART / reproductive biology", "Infertility/ART", K, "dashed"),
+  c("Vulvovaginal / pelvic floor / gyn conditions", "Vulvovaginal/pelvic floor", G, "twodash"),
+  c("Contraception / family planning / abortion", "Contraception", K, "dotted"),
+  c("Uterine fibroids", "Fibroids", G, "dashed"),
+  c("Endometriosis / adenomyosis", "Endometriosis", K, "dotdash"),
   c("PCOS", "PCOS", G, "dotted"),
-  c("Osteoporosis / bone", "Osteoporosis", K, "twodash"))
-stopifnot(all(vapply(spD, `[`, character(1), 1) %in% colnames(T$fs)))
-pD <- panel_d(spD, T$fs, T$WT, "Share of WHR funding, %", "D")
+  c("Osteoporosis / bone", "Osteoporosis", "grey30", "longdash"),
+  c("Menopause / ovarian aging / hormone therapy", "Menopause", K, "solid"))
+stopifnot(all(vapply(c(spD_can, spD_fs), `[`, character(1), 1) %in% colnames(T$fs)))
+pD1 <- panel_facet(spD_can, T$fs, T$WT, "Share of WHR funding, %", "Female cancers", 2.84, TRUE)
+pD2 <- panel_facet(spD_fs, T$fs, T$WT, "Share of WHR funding, %", "Female-specific conditions and osteoporosis", 3.14, FALSE)
+# CSV keeps pipeline subtopic names and the same shares. Row order is the previous order.
+spD_csv <- list(
+  c("Breast cancer"), c("Ovarian cancer"), c("Cervical cancer / HPV"), c("Uterine / endometrial cancer"),
+  c("Gynecologic oncology networks (NRG/GOG) / gyn cancer general"),
+  c("Infertility / ART / reproductive biology"), c("Menopause / ovarian aging / hormone therapy"),
+  c("Vulvovaginal / pelvic floor / gyn conditions"), c("Contraception / family planning / abortion"),
+  c("Uterine fibroids"), c("Endometriosis / adenomyosis"), c("PCOS"), c("Osteoporosis / bone"))
 grp_of <- function(s) { g <- WHR_TOPICS[subtopic == s, group]; if (length(g)) g[[1]] else NA_character_ }
 cat_of <- function(s) if (s %in% T$PRED) "Predominant" else if (s %in% T$PROF) "Profound" else "Cross-cutting"
-dD <- rbindlist(lapply(spD, function(s) data.table(
+dD <- rbindlist(lapply(spD_csv, function(s) data.table(
   FY = y, subtopic = s[1], topic_group = grp_of(s[1]), category = cat_of(s[1]),
   whr_share_pct = 100 * T$fs[, s[1]] / T$WT)))
 fwrite(dD, out_path("Figure2_v3_panelD.csv"))
-# four panels stacked vertically using base grid (no extra packages).
-# Equal row heights: panel D's legend sits beside the lines, in the same right-hand
-# band the other panels use for end labels.
-png_pdf <- function(dev, file, ...) { dev(file, ...); grid::grid.newpage(); lay <- grid::grid.layout(4, 1)
-  grid::pushViewport(grid::viewport(layout = lay)); for (i in 1:4) print(list(pA, pB, pC, pD)[[i]], vp = grid::viewport(layout.pos.row = i)); dev.off() }
-png_pdf(ragg::agg_png, out_path("Figure2_v3.png"), width = 10.6, height = 15.6, units = "in", res = 300)
-png_pdf(cairo_pdf, out_path("Figure2_v3.pdf"), width = 10.6, height = 15.6)
+# A–C keep the previous 3.9 in row height. Panel D is two facets under that block.
+row_h <- c(3.9, 3.9, 3.9, 4.25, 4.55)
+png_pdf <- function(dev, file, ...) { dev(file, ...); grid::grid.newpage()
+  lay <- grid::grid.layout(5, 1, heights = grid::unit(row_h, "in"))
+  grid::pushViewport(grid::viewport(layout = lay))
+  for (i in seq_along(list(pA, pB, pC, pD1, pD2))) print(list(pA, pB, pC, pD1, pD2)[[i]], vp = grid::viewport(layout.pos.row = i))
+  dev.off() }
+png_pdf(ragg::agg_png, out_path("Figure2_v3.png"), width = 10.6, height = sum(row_h), units = "in", res = 300)
+png_pdf(cairo_pdf, out_path("Figure2_v3.pdf"), width = 10.6, height = sum(row_h))
 say("figures written to ", CONFIG$out_dir)

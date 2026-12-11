@@ -11,13 +11,13 @@
 #' "nrg oncology" carry that subtopic. Fixing it would change the published numbers slightly.
 
 WHR_TOPICS <- data.table::rbindlist(list(
-  list(group = "1 Female-specific conditions", subtopic = "Endometriosis / adenomyosis", pattern = r"---(endometrio(?:sis|tic)|adenomyosis)---"),
-  list(group = "1 Female-specific conditions", subtopic = "Uterine fibroids", pattern = r"---(fibroid|leiomyoma)---"),
-  list(group = "1 Female-specific conditions", subtopic = "PCOS", pattern = r"---(polycystic ovar|\bpcos\b)---"),
-  list(group = "1 Female-specific conditions", subtopic = "Menopause / ovarian aging / hormone therapy", pattern = r"---(menopaus|ovarian aging|ovarian reserve|hot flash|vasomotor symptom|hormone (?:replacement )?therapy|\bswan\b|study of women'?s health across the nation)---"),
-  list(group = "1 Female-specific conditions", subtopic = "Infertility / ART / reproductive biology", pattern = r"---(infertil|in vitro fertili|\bivf\b|assisted reproduct|oocyte|ovulat|folliculogenesis|ovarian follicle|ovarian (?:function|failure|insufficiency)|endometri(?:um|al receptivity|al stromal)|menstrua|uterine biology|female reproductive)---"),
-  list(group = "1 Female-specific conditions", subtopic = "Contraception / family planning / abortion", pattern = r"---(contracepti|family planning|abortion|intrauterine device|\biud\b|levonorgestrel)---"),
-  list(group = "1 Female-specific conditions", subtopic = "Vulvovaginal / pelvic floor / gyn conditions", pattern = r"---(vagin|vulv|bacterial vaginosis|pelvic floor|pelvic organ prolapse|dyspareunia|vulvodynia|chronic pelvic pain|dysmenorrhea|gynecolog(?:ic|ical) (?:condition|disorder|health))---"),
+  list(group = "Gynecologic and reproductive conditions", subtopic = "Endometriosis / adenomyosis", pattern = r"---(endometrio(?:sis|tic)|adenomyosis)---"),
+  list(group = "Gynecologic and reproductive conditions", subtopic = "Uterine fibroids", pattern = r"---(fibroid|leiomyoma)---"),
+  list(group = "Gynecologic and reproductive conditions", subtopic = "PCOS", pattern = r"---(polycystic ovar|\bpcos\b)---"),
+  list(group = "Gynecologic and reproductive conditions", subtopic = "Menopause / ovarian aging / hormone therapy", pattern = r"---(menopaus|ovarian aging|ovarian reserve|hot flash|vasomotor symptom|hormone (?:replacement )?therapy|\bswan\b|study of women'?s health across the nation)---"),
+  list(group = "Gynecologic and reproductive conditions", subtopic = "Infertility / ART / reproductive biology", pattern = r"---(infertil|in vitro fertili|\bivf\b|assisted reproduct|oocyte|ovulat|folliculogenesis|ovarian follicle|ovarian (?:function|failure|insufficiency)|endometri(?:um|al receptivity|al stromal)|menstrua|uterine biology|female reproductive)---"),
+  list(group = "Gynecologic and reproductive conditions", subtopic = "Contraception / family planning / abortion", pattern = r"---(contracepti|family planning|abortion|intrauterine device|\biud\b|levonorgestrel)---"),
+  list(group = "Gynecologic and reproductive conditions", subtopic = "Vulvovaginal / pelvic floor / gyn conditions", pattern = r"---(vagin|vulv|bacterial vaginosis|pelvic floor|pelvic organ prolapse|dyspareunia|vulvodynia|chronic pelvic pain|dysmenorrhea|gynecolog(?:ic|ical) (?:condition|disorder|health))---"),
   list(group = "2 Maternal / pregnancy health", subtopic = "Pregnancy complications / placenta", pattern = r"---(pregnancy complication|placenta|trophoblast|fetal growth restriction|small[- ]for[- ]gestational|stillbirth|miscarriage|pregnancy loss|adverse pregnancy outcome|chorioamnionitis)---"),
   list(group = "2 Maternal / pregnancy health", subtopic = "Preterm birth / labor", pattern = r"---(preterm (?:birth|labor|delivery)|premature birth|parturition|\blabor\b|cervical ripening|cesarean)---"),
   list(group = "2 Maternal / pregnancy health", subtopic = "Hypertensive disorders of pregnancy", pattern = r"---(pre-?eclampsia|eclampsia|hellp|gestational hypertension|hypertensive disorders? of pregnancy)---"),

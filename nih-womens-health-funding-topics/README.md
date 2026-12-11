@@ -83,7 +83,7 @@ v11 changes, on by default (`R/v11.R`; `WHR_V11_RULES`, `none` = v10 rules; ever
 
 Subtopics are grouped by how a condition affects women. Autoimmune disease is profound and osteoporosis is predominant, matching NASEM Table 7-1 and Chapter 3. The scheme is described as adapted from NASEM only where it still differs: NASEM's 2×3 DALY matrix is collapsed to two categories plus a cross-cutting group; thyroid disease, chronic pain and urinary conditions are placed as predominant; diabetes and obesity are added as profound.
 
-* **predominantly** (exclusively or mostly women): female-specific conditions, maternal health, female cancers, female-predominant conditions (thyroid disease, migraine/chronic pain/fibromyalgia, urinary incontinence/UTI) and osteoporosis;
+* **predominantly** (exclusively or mostly women): gynecologic and reproductive conditions, maternal health, female cancers, female-predominant conditions (thyroid disease, migraine/chronic pain/fibromyalgia, urinary incontinence/UTI) and osteoporosis;
 * **profoundly** (a large share of the morbidity or mortality burden in women, including conditions NASEM places with differential disability and early mortality): autoimmune disease, cardiovascular disease (CVD), Alzheimer disease and dementia, depression and anxiety, and diabetes/obesity (CVD is reported separately from diabetes/obesity);
 * the remainder are **cross-cutting** (sex-differences biology, health equity, substance use, HIV and sexually transmitted infections, violence, women's cohorts) or unclassified.
 

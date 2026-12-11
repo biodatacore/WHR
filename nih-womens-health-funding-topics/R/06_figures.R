@@ -8,8 +8,8 @@
 #' Figure 2  Four stacked panels. A: predominant / profound / cross-cutting / unclassified
 #'           as % of WHR funding; B: predominant families as % of WHR; C: profound conditions
 #'           as % of WHR (CVD in red; autoimmune disease in place of osteoporosis under v10);
-#'           D: two small multiples of the existing female-specific subtopics (female cancers;
-#'           female-specific conditions and osteoporosis), each with its own y-axis, as % of WHR.
+#'           D: two small multiples of the existing subtopics (female cancers; gynecologic and
+#'           reproductive conditions and osteoporosis), each with its own y-axis, as % of WHR.
 #'           Panel D uses the subtopic dollar split already stored in whr_topics.rds; it does
 #'           not add or retag topics.
 #' INPUTS   work_dir outputs of 03 and 05
@@ -74,7 +74,7 @@ T <- readRDS(work_path("topics", "whr_topics.rds")); y <- CONFIG$years
 K <- "black"; G <- "grey55"
 spA <- list(c("3 Female cancers", "Female cancers", RED, "solid"), c("5 Sex differences / conditions affecting women differently", "Sex differences / affect women differently", K, "solid"),
   c("2 Maternal / pregnancy health", "Maternal / pregnancy health", K, "dashed"), c("6 Violence / social determinants", "Violence / social determinants", G, "solid"),
-  c("1 Female-specific conditions", "Female-specific conditions", K, "dotted"), c("4 Female-predominant conditions", "Female-predominant conditions", G, "dashed"),
+  c("Gynecologic and reproductive conditions", "Gynecologic and reproductive conditions", K, "dotted"), c("4 Female-predominant conditions", "Female-predominant conditions", G, "dashed"),
   c("7 Other / general women's health", "Other / general women's health", G, "dotted"))
 spB <- list(c("Breast cancer", "Breast cancer", RED, "solid"), c("Health equity / social determinants in women", "Health equity / social determinants", K, "solid"),
   c("HIV / STIs in women", "HIV / STIs", G, "solid"), c("Pregnancy cohorts / prenatal exposures (ECHO, nuMoM2b)", "Pregnancy / birth cohorts", G, "dashed"),
@@ -158,16 +158,16 @@ panel_facet <- function(spec, M, den, ylab, title, plot_in, show_tag) {
 }
 #' Figure 2: predominant vs profound categories (see 05_topics.R). A: the four categories as % of
 #' WHR funding that fiscal year; B: predominant families, % of WHR; C: profound conditions, % of
-#' WHR (CVD in red); D: female cancers, and female-specific conditions with osteoporosis,
+#' WHR (CVD in red); D: female cancers, and gynecologic and reproductive conditions with osteoporosis,
 #' each facet scaled to its own series, % of WHR.
 famcol <- function(cols) rowSums(T$fcs[, cols, drop = FALSE])
 FAM <- cbind(`Female cancers` = famcol(WHR_TOPICS[group == "3 Female cancers"]$subtopic),
              `Maternal health` = famcol(WHR_TOPICS[group == "2 Maternal / pregnancy health"]$subtopic),
-             `Female-specific conditions` = famcol(WHR_TOPICS[group == "1 Female-specific conditions"]$subtopic),
+             `Gynecologic and reproductive conditions` = famcol(WHR_TOPICS[group == "Gynecologic and reproductive conditions"]$subtopic),
              `Female-predominant conditions` = famcol(intersect(T$PRED, c("Autoimmune (lupus, RA, MS, Sjogren, scleroderma)", "Osteoporosis / bone", "Thyroid", "Migraine / chronic pain / fibromyalgia", "Urinary incontinence / UTI"))))
 spA <- list(c("Predominant", "Predominant", K, "solid"), c("Profound", "Profound", RED, "solid"), c("Cross-cutting", "Cross-cutting", G, "solid"), c("Unclassified", "Unclassified", G, "dotted"))
 spB <- list(c("Female cancers", "Female cancers", K, "solid"), c("Maternal health", "Maternal health", K, "dashed"),
-            c("Female-specific conditions", "Female-specific conditions", K, "dotted"), c("Female-predominant conditions", "Female-predominant conditions", G, "solid"))
+            c("Gynecologic and reproductive conditions", "Gynecologic and reproductive conditions", K, "dotted"), c("Female-predominant conditions", "Female-predominant conditions", G, "solid"))
 spC <- list(c("Cardiovascular disease", "Cardiovascular disease", RED, "solid"), c("Diabetes / obesity", "Diabetes / obesity", G, "solid"),
             c("Depression / anxiety / PTSD / eating disorders", "Depression / anxiety", K, "dashed"), c("Alzheimer's / dementia / cognitive aging", "Alzheimer's / dementia", K, "solid"),
             if ("Osteoporosis / bone" %in% T$PROF) c("Osteoporosis / bone", "Osteoporosis / bone", G, "dashed") else c("Autoimmune (lupus, RA, MS, Sjogren, scleroderma)", "Autoimmune disease", G, "dashed"))
@@ -175,7 +175,7 @@ pA <- panel(spA, T$fcat, T$WT, "Share of WHR funding, %", "A", 6)
 pB <- panel(spB, FAM, T$WT, "Share of WHR funding, %", "B", 5)
 pC <- panel(spC, T$fcs, T$WT, "Share of WHR funding, %", "C", 0.9)
 # Panel D small multiples. Same subtopic dollars as before (T$fs / T$WT). Breast is red;
-# menopause is the darker solid line. Osteoporosis shares the female-specific scale.
+# menopause is the darker solid line. Osteoporosis shares the gynecologic and reproductive scale.
 # plot_in is the line-panel height inside each facet viewport, for label spacing only.
 spD_can <- list(
   c("Ovarian cancer", "Ovarian", K, "dashed"),
@@ -194,7 +194,7 @@ spD_fs <- list(
   c("Menopause / ovarian aging / hormone therapy", "Menopause", K, "solid"))
 stopifnot(all(vapply(c(spD_can, spD_fs), `[`, character(1), 1) %in% colnames(T$fs)))
 pD1 <- panel_facet(spD_can, T$fs, T$WT, "Share of WHR funding, %", "Female cancers", 2.84, TRUE)
-pD2 <- panel_facet(spD_fs, T$fs, T$WT, "Share of WHR funding, %", "Female-specific conditions and osteoporosis", 3.14, FALSE)
+pD2 <- panel_facet(spD_fs, T$fs, T$WT, "Share of WHR funding, %", "Gynecologic and reproductive conditions and osteoporosis", 3.14, FALSE)
 # CSV keeps pipeline subtopic names and the same shares. Row order is the previous order.
 spD_csv <- list(
   c("Breast cancer"), c("Ovarian cancer"), c("Cervical cancer / HPV"), c("Uterine / endometrial cancer"),

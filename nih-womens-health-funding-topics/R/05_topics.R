@@ -133,8 +133,9 @@ TR <- rbindlist(lapply(list(list("frac", fg, fs, NIH, "% of NIH"), list("frac", 
 #' is still adapted from NASEM where it differs: the 2x3 DALY matrix is collapsed to two
 #' categories plus a cross-cutting group; thyroid disease, chronic pain and urinary conditions
 #' are predominant; diabetes/obesity is added as profound.
-#'   PREDOMINANT = conditions affecting women exclusively or mostly (female-specific, maternal,
-#'                 female cancers, female-predominant conditions, osteoporosis when topics is on);
+#'   PREDOMINANT = conditions affecting women exclusively or mostly (gynecologic and reproductive
+#'                 conditions, maternal, female cancers, female-predominant conditions,
+#'                 osteoporosis when topics is on);
 #'   PROFOUND    = conditions with a large share of women's morbidity/mortality burden
 #'                 (autoimmune disease when topics is on).
 #' "Cardiovascular / metabolic in women" is split into CVD and diabetes/obesity with the same
@@ -144,7 +145,7 @@ TR <- rbindlist(lapply(list(list("frac", fg, fs, NIH, "% of NIH"), list("frac", 
 CAT_NEW <- list(`Cardiovascular disease` = r"(cardiovascular|heart disease|heart failure|hypertension|stroke|coronary|cardiac|atheroscler|cardiomyopath|myocardial|arrhythmi|atrial fibrillation|cardiometabolic)",
                 `Diabetes / obesity` = r"(diabetes|diabetic|obesity|obese|insulin resistance)")
 for (s in names(CAT_NEW)) set(D, j = s, value = has_match(D$title_l, CAT_NEW[[s]]) | n_match(D$text, CAT_NEW[[s]]) >= v11_topic_need(2L, s))
-PRED <- c(WHR_TOPICS[group %in% c("1 Female-specific conditions", "2 Maternal / pregnancy health", "3 Female cancers")]$subtopic,
+PRED <- c(WHR_TOPICS[group %in% c("Gynecologic and reproductive conditions", "2 Maternal / pregnancy health", "3 Female cancers")]$subtopic,
           "Autoimmune (lupus, RA, MS, Sjogren, scleroderma)", "Thyroid", "Migraine / chronic pain / fibromyalgia", "Urinary incontinence / UTI",
           intersect(WHR_TOPICS$subtopic, WHR_V11_SUB))   # v11 (B): other female-predominant conditions
 PROF <- c("Cardiovascular disease", "Alzheimer's / dementia / cognitive aging", "Depression / anxiety / PTSD / eating disorders", "Osteoporosis / bone", "Diabetes / obesity")
@@ -207,7 +208,7 @@ add("maternal_change", dv(DG_N, "2 Maternal / pregnancy health", "change_pts"))
 add("maternal_trend_p", tr("frac", "% of NIH", "2 Maternal / pregnancy health")$p)
 add("maternal_exclkey_change", dv(DXK, "2 Maternal / pregnancy health", "change_pts"))
 r <- tr("frac excl. key awards", "% of NIH", "2 Maternal / pregnancy health"); add("maternal_exclkey_trend", r$slope_pts_per_yr); add("maternal_exclkey_trend_lo", r$CI_lo); add("maternal_exclkey_trend_hi", r$CI_hi)
-add("femspec_change", dv(DG_N, "1 Female-specific conditions", "change_pts")); add("femspec_trend_p", tr("frac", "% of NIH", "1 Female-specific conditions")$p)
+add("femspec_change", dv(DG_N, "Gynecologic and reproductive conditions", "change_pts")); add("femspec_trend_p", tr("frac", "% of NIH", "Gynecologic and reproductive conditions")$p)
 add("other_change", dv(DG_N, WHR_OTHER, "change_pts"))
 for (x in list(c("equity", "Health equity / social determinants in women"), c("sexdiffbio", "Sex-differences biology"), c("substance", "Substance use / alcohol / tobacco"),
                c("postpartum", "Postpartum / lactation / breastfeeding"), c("cervical", "Cervical cancer / HPV"), c("alzheimer", "Alzheimer's / dementia / cognitive aging"),

@@ -3,18 +3,22 @@
 #' All v10 rules stay on (R/v10.R). The v11 changes sit behind switches so that each one can be
 #' attributed. Active switches come from WHR_V11_RULES (comma-separated; "all" = default;
 #' "none" = v10 logic exactly; "C" = Cw,Ct,Cv):
-#'   A   tiered female-predominant criterion (v10 condition list):
-#'         Tier A (>= 2:1 female or >= 2/3 women) counts when CENTRAL: >= 2 mentions of the same
-#'         condition or a title hit (v10: >= 3 pooled mentions);
-#'         (IBS and binge-eating disorder are Tier A, as in v10's list.) Women-focus-gated (Tier B) conditions count
-#'         only with a women focus or substantive sex-differences research;
-#'         profound conditions (depression, anxiety, PTSD, Alzheimer's) keep the v10 women-focus rule.
-#'   B   new conditions: Tier A additions (SCAD, takotsubo, PAH, POTS, autoimmune hepatitis,
+#'   A   Tier A (switch A): a title hit counts on its own; at least 2 mentions count only in a
+#'         women-focused grant (women in the title, at least 3 mentions of women, or substantive
+#'         sex-differences research). v10 counted >= 3 pooled mentions with no focus.
+#'         Men-only studies never qualify. Profound conditions (depression, anxiety, PTSD,
+#'         Alzheimer's) keep the v10 women-focus rule.
+#'         Rows with tier = "B" are focus-gated, not Tier B: HFpEF and intimate partner violence
+#'         count only when central (title or at least 2 mentions) AND women-focused or
+#'         sex-differences (central & focus). A title hit alone does not count.
+#'   B   new conditions under the Tier A rule (SCAD, takotsubo, PAH, POTS, autoimmune hepatitis,
 #'         hypo-/hyperthyroidism, thyroid cancer, gallstones, microscopic colitis, IIH, CRPS,
-#'         Raynaud, GCA/PMR, lichen sclerosus, pelvic organ prolapse, INOCA / coronary microvascular dysfunction, MINOCA); women-focus-gated
-#'         additions (HFpEF, intimate
-#'         partner violence); over-matching fixes ("chronic fatigue" in cancer/other-disease
-#'         contexts; urinary incontinence / pelvic floor in post-prostatectomy or male contexts).
+#'         Raynaud, GCA/PMR, lichen sclerosus, pelvic organ prolapse, INOCA / coronary
+#'         microvascular dysfunction, MINOCA; tier = "A"), plus focus-gated HFpEF and intimate
+#'         partner violence (tier = "B"). D1 and D2 are Tier B: they count PAH, IBS, binge-eating
+#'         disorder, INOCA, MINOCA and coronary microvascular dysfunction at one mention.
+#'         Over-matching fixes: "chronic fatigue" in cancer or other-disease contexts; urinary
+#'         incontinence / pelvic floor in post-prostatectomy or male contexts.
 #'   Cw  WHR precision: pregnancy studies that use maternal exposures only for offspring
 #'         outcomes lose maternal-outcome evidence; preclinical tool contexts (mouse mammary
 #'         tumour virus, estrogen as an assay stimulus) do not count as breast-cancer or
@@ -29,7 +33,7 @@
 #'         injury and white-matter lesions are not CV on their own (blanked before counting).
 #'   E   (v11e, 2026-11-14) one Tier A condition added to the female-predominant list:
 #'         DDX3X syndrome (DDX3X only in a syndrome / intellectual-disability / neurodevelopmental
-#'         context; plain DDX3X gene or protein mentions do not count). Same Tier A rule as switch A/B.
+#'         context; plain DDX3X gene or protein mentions do not count). Same Tier A rule as switches A and B.
 #' Sourced by R/00_setup.R after R/v10.R.
 
 .v11_env <- Sys.getenv("WHR_V11_RULES", "all")
@@ -41,8 +45,10 @@ v11_on <- function(k) k %in% V11
 
 # ---------------------------------------------------------------------------------------
 # Female-predominant conditions, one count column per condition (fp_<name>, t_fp_<name>).
-# Tier and source (NIH ORWH / published female:male ratios) are in
-# docs/female_predominant_conditions.csv. "old" = v10 list (switch A); "new" = switch B.
+# tier = "A" selects Tier A (centralA: title hit, or >= 2 mentions in a women-focused grant).
+# tier = "B" selects the focus-gated rule (central & focus): HFpEF and intimate partner
+# violence only. Manuscript Tier B is switches D1 and D2 (fpD), not tier = "B".
+# "old" = v10 list (switch A); "new" = switch B. Ratios: docs/female_predominant_conditions.md.
 # ---------------------------------------------------------------------------------------
 V11_FP <- data.table::rbindlist(list(
   # ---- v10 list (switch A) ------------------------------------------------------------------
@@ -202,7 +208,7 @@ v11_assign_tiers <- function(X) {
   centralA <- function(nm) X[[paste0("t_fp_", nm)]] | t_acr(nm) | (X[[paste0("fp_", nm)]] >= 2 & focus)
   if (v11_on("A") || v11_on("B")) {
     tierA <- V11_FP[tier == "A" & set == "old"]$name
-    tierB <- V11_FP[tier == "B" & set == "old"]$name
+    tierB <- V11_FP[tier == "B" & set == "old"]$name   # focus-gated rows (HFpEF, IPV), not Tier B
     if (v11_on("B")) {
       tierA <- c(setdiff(tierA, c("cfs_raw", "uro_raw")), setdiff(V11_FP[tier == "A" & set == "new"]$name, "uro"))
       tierB <- c(tierB, V11_FP[tier == "B" & set == "new"]$name)
@@ -218,8 +224,9 @@ v11_assign_tiers <- function(X) {
     }
     if (v11_on("B")) fpA <- fpA | ((if (v11_on("A")) centralA("uro") else central("uro")) & (X$maleuro == 0 | wf))
     fp_rule <- fpA | fpB
-    # D1/D2: PAH, IBS, binge eating, INOCA/MINOCA/coronary microvascular dysfunction count whenever
-    # they are a topic (one mention in title or abstract, acronyms included), with no women-focus gate
+    # Tier B is D1/D2, not tier == "B". PAH, IBS, binge eating, INOCA, MINOCA and coronary
+    # microvascular dysfunction count at one mention (title or abstract, acronyms included),
+    # with no women-focus gate. Men-only studies stay excluded when switch A is on, and by D5.
     fpD <- rep(FALSE, nrow(X))
     tacr <- function(nm) stri_detect_regex(ttl, V11_TITLE_ACR_D[[nm]])
     any1fp <- function(nm) X[[paste0("fp_", nm)]] >= 1 | X[[paste0("t_fp_", nm)]]
@@ -240,7 +247,7 @@ v11_assign_tiers <- function(X) {
   for (c in c("depression", "anxiety", "ptsd", "alzheimer", "ild"))
     v2[[c]] <- hit(paste0("c_", c)) & wf
   if (v11_on("A")) {
-    # rheumatoid/thyroid/TMD/CFS/"other" conditions are covered by the per-condition Tier A/B rule
+    # rheumatoid/thyroid/TMD/CFS/"other" conditions are covered by the Tier A rule (switch A)
     for (c in c("rheumatoid", "thyroid", "tmd", "cfs", "other")) v2[[c]] <- rep(FALSE, nrow(X))
   } else {
     v2[["rheumatoid"]] <- hit("c_rheumatoid")

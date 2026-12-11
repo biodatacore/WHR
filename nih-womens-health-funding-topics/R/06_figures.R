@@ -5,11 +5,16 @@
 #' bars with an asterisk in bar charts, dotted/shaded in line charts.
 #' Figure 1  Total NIH funding (grey bars) with WHR funding (red bars, partial tier v3),
 #'           labelled with the WHR % of NIH dollars.
-#' Figure 2  Three stacked panels. A: predominant / profound / cross-cutting / unclassified
-#'           as % of NIH funding; B: predominant families as % of WHR; C: profound conditions
-#'           as % of WHR (CVD in red; autoimmune disease in place of osteoporosis under v10).
+#' Figure 2  Four stacked panels. A: predominant / profound / cross-cutting / unclassified
+#'           as % of WHR funding; B: predominant families as % of WHR; C: profound conditions
+#'           as % of WHR (CVD in red; autoimmune disease in place of osteoporosis under v10);
+#'           D: two small multiples of the existing subtopics (female cancers; gynecologic and
+#'           reproductive conditions and osteoporosis), each with its own y-axis, as % of WHR.
+#'           Panel D uses the subtopic dollar split already stored in whr_topics.rds; it does
+#'           not add or retag topics.
 #' INPUTS   work_dir outputs of 03 and 05
-#' OUTPUTS  out_dir/Figure1.{png,pdf}, out_dir/Figure2_v3.{png,pdf} (predominant/profound; the earlier Figure2 layout is in git history)
+#' OUTPUTS  out_dir/Figure1.{png,pdf}, out_dir/Figure2_v3.{png,pdf},
+#'          out_dir/Figure2_v3_panelD.csv (values drawn in panel D)
 
 source("R/00_setup.R")
 source("R/topics_whr.R")
@@ -64,12 +69,12 @@ bars <- function(y, tot, w, pct, ymax, step, off, legend, name) {
 Y <- readRDS(work_path("whr", "yearly.rds"))
 bars(Y$FY, Y$nih_B, Y$v3_B, Y$v3_pct, 50, 10, 0.6, c("Total NIH funding", "Women's health research"), "Figure1")
 
-# ---- Figure 2: two-panel topic figure ------------------------------------------------------------
+# ---- Figure 2: category and subtopic shares of WHR funding ---------------------------------------
 T <- readRDS(work_path("topics", "whr_topics.rds")); y <- CONFIG$years
 K <- "black"; G <- "grey55"
 spA <- list(c("3 Female cancers", "Female cancers", RED, "solid"), c("5 Sex differences / conditions affecting women differently", "Sex differences / affect women differently", K, "solid"),
   c("2 Maternal / pregnancy health", "Maternal / pregnancy health", K, "dashed"), c("6 Violence / social determinants", "Violence / social determinants", G, "solid"),
-  c("1 Female-specific conditions", "Female-specific conditions", K, "dotted"), c("4 Female-predominant conditions", "Female-predominant conditions", G, "dashed"),
+  c("Gynecologic and reproductive conditions", "Gynecologic and reproductive conditions", K, "dotted"), c("4 Female-predominant conditions", "Female-predominant conditions", G, "dashed"),
   c("7 Other / general women's health", "Other / general women's health", G, "dotted"))
 spB <- list(c("Breast cancer", "Breast cancer", RED, "solid"), c("Health equity / social determinants in women", "Health equity / social determinants", K, "solid"),
   c("HIV / STIs in women", "HIV / STIs", G, "solid"), c("Pregnancy cohorts / prenatal exposures (ECHO, nuMoM2b)", "Pregnancy / birth cohorts", G, "dashed"),
@@ -78,40 +83,138 @@ spB <- list(c("Breast cancer", "Breast cancer", RED, "solid"), c("Health equity 
 spread <- function(v, gap) { o <- order(v); s <- v[o]
   for (it in 1:200) for (i in 2:length(s)) if (s[i] - s[i - 1] < gap) { m <- (s[i] + s[i - 1]) / 2; s[i - 1] <- m - gap / 2; s[i] <- m + gap / 2 }
   out <- numeric(length(v)); out[o] <- s; out }
+#' Shared Figure 2 theme: Arial, large type, panel letter in the margin (not on the panel),
+#' white background, no grid. `right` is the right margin in pt (end labels, or a small
+#' pad when a legend occupies that space).
+theme_fig <- function(right = 250) theme_min(15) +
+  theme(axis.line.x = element_blank(),
+        axis.text = element_text(colour = "black", size = 13, family = FONT),
+        axis.title = element_text(colour = "black", size = 15, family = FONT),
+        axis.title.y = element_text(colour = "black", size = 15, family = FONT, margin = margin(r = 8)),
+        axis.title.x = element_text(colour = "black", size = 15, family = FONT, margin = margin(t = 6)),
+        plot.margin = margin(16, right, 8, 10),
+        plot.tag = element_text(face = "bold", size = 18, colour = "black", family = FONT, margin = margin(r = 14, b = 8, l = 2, t = 0)),
+        plot.tag.position = "topleft", plot.tag.location = "margin",
+        panel.grid.major = element_blank(), panel.grid.minor = element_blank(),
+        panel.background = element_rect(fill = "white", colour = NA),
+        plot.background = element_rect(fill = "white", colour = NA),
+        legend.background = element_rect(fill = "white", colour = NA),
+        legend.box.background = element_rect(fill = "white", colour = NA),
+        legend.key = element_rect(fill = "white", colour = NA),
+        legend.text = element_text(colour = "black", size = 12.5, family = FONT))
 panel <- function(spec, M, den, ylab, tag, gap) {
   d <- rbindlist(lapply(spec, function(s) data.table(FY = y, v = 100 * M[, s[1]] / den, lab = s[2], col = s[3], lt = s[4], hi = FALSE)))
   e <- d[FY == max(y)]; e[, ly := spread(v, gap)]
+  # keep every end label inside the panel; spreading can move a label past the line's max
+  ymax <- max(max(d$v) * 1.08, max(e$ly) + gap * 0.35)
   ggplot(d, aes(FY, v, group = lab)) +
     annotate("rect", xmin = INC - 0.5, xmax = INC + 0.5, ymin = -Inf, ymax = Inf, fill = "grey92") +
     geom_line(aes(colour = col, linetype = lt, linewidth = col == RED)) +
-    geom_text(aes(x = INC + 0.7, y = ly, label = lab, colour = ifelse(col == G, "grey35", col)), data = e, hjust = 0, size = 13 / .pt, family = FONT) +
-    { if (tag == "A") annotate("text", x = INC, y = Inf, label = "FY2026\nincomplete", vjust = -0.2, size = 11 / .pt, colour = "grey35", family = FONT) } +
-    scale_colour_identity() + scale_linetype_identity() + scale_linewidth_manual(values = c(`FALSE` = 0.6, `TRUE` = 0.9), guide = "none") +
+    geom_text(aes(x = INC + 0.65, y = ly, label = lab), data = e, hjust = 0, colour = "black", size = 13 / .pt, family = FONT) +
+    { if (tag == "A") annotate("text", x = INC, y = Inf, label = "FY2026\nincomplete", vjust = -0.2, size = 12 / .pt, colour = "grey35", family = FONT) } +
+    scale_colour_identity() + scale_linetype_identity() + scale_linewidth_manual(values = c(`FALSE` = 0.75, `TRUE` = 1.1), guide = "none") +
     scale_x_continuous(breaks = seq(2013, 2025, 2)) +
-    scale_y_continuous(limits = c(0, max(d$v) * 1.2)) + coord_cartesian(xlim = c(2012.6, 2026.5), expand = FALSE, clip = "off") +
-    labs(x = "Fiscal year", y = ylab, tag = tag) + theme_min(14) +
-    theme(axis.line.x = element_blank(), plot.margin = margin(40, 210, 8, 5), plot.tag = element_text(face = "bold", size = 14, margin = margin(r = 14, b = 10)), plot.tag.position = "topleft", plot.tag.location = "margin") +
+    scale_y_continuous(limits = c(0, ymax), expand = c(0, 0)) + coord_cartesian(xlim = c(2012.6, 2026.5), expand = FALSE, clip = "off") +
+    labs(x = "Fiscal year", y = ylab, tag = tag) + theme_fig(250) +
     annotate("segment", x = 2012.6, xend = INC + 0.5, y = -Inf, yend = -Inf, linewidth = 0.4)
 }
-#' Figure 2 (v2): predominant vs profound categories (see 05_topics.R). A: categories, % of all NIH
-#' funding; B: predominant families, % of WHR; C: profound conditions, % of WHR (CVD in red).
+#' One facet of panel D. Own y-axis. End labels are repelled with `spread` so they do not
+#' overlap. `plot_in` is the line-panel height used to pick that gap. `show_tag` is FALSE on
+#' the lower facet; a white letter is still drawn so the left margin matches the facet above.
+panel_facet <- function(spec, M, den, ylab, title, plot_in, show_tag) {
+  d <- rbindlist(lapply(spec, function(s) data.table(
+    FY = y, v = 100 * M[, s[1]] / den, lab = s[2], col = s[3], lt = s[4],
+    hi = s[3] == RED || s[2] == "Menopause")))
+  e <- d[FY == max(y)]
+  ymax0 <- max(d$v) * 1.1
+  gap <- max(0.12, (22 / 72) * ymax0 / plot_in)
+  e[, ly := spread(v, gap)]
+  if (any(e$ly <= 0)) {
+    ord <- order(e$v); s <- pmax(e$v[ord], gap * 0.25)
+    for (it in 1:400) {
+      moved <- FALSE
+      for (i in 2:length(s)) if (s[i] - s[i - 1] < gap) { s[i] <- s[i - 1] + gap; moved <- TRUE }
+      if (!moved) break
+    }
+    ly2 <- numeric(nrow(e)); ly2[ord] <- s
+    set(e, j = "ly", value = ly2)
+  }
+  ymax <- max(ymax0, max(e$ly) + gap * 0.55)
+  e[, `:=`(x0 = max(y), x1 = INC + 0.5)]
+  ggplot(d, aes(FY, v, group = lab)) +
+    annotate("rect", xmin = INC - 0.5, xmax = INC + 0.5, ymin = -Inf, ymax = Inf, fill = "grey92") +
+    geom_line(aes(colour = col, linetype = lt, linewidth = hi)) +
+    geom_segment(aes(x = x0, y = v, xend = x1, yend = ly, colour = col), data = e[abs(ly - v) > gap * 0.2], linewidth = 0.35, inherit.aes = FALSE) +
+    geom_text(aes(x = INC + 0.65, y = ly, label = lab), data = e, hjust = 0, colour = "black", size = 13 / .pt, family = FONT) +
+    scale_colour_identity() + scale_linetype_identity() +
+    scale_linewidth_manual(values = c(`FALSE` = 0.8, `TRUE` = 1.35), guide = "none") +
+    scale_x_continuous(breaks = seq(2013, 2025, 2)) +
+    scale_y_continuous(limits = c(0, ymax), expand = c(0, 0)) +
+    coord_cartesian(xlim = c(2012.6, 2026.5), expand = FALSE, clip = "off") +
+    labs(x = "Fiscal year", y = ylab, title = title, tag = "D") + theme_fig(250) +
+    theme(plot.title = element_text(size = 15, family = FONT, colour = "black", face = "plain", hjust = 0, margin = margin(l = 2, b = 2)),
+          plot.tag = element_text(face = "bold", size = 18, family = FONT, colour = if (show_tag) "black" else "white", margin = margin(r = 14, b = 8, l = 2, t = 0))) +
+    annotate("segment", x = 2012.6, xend = INC + 0.5, y = -Inf, yend = -Inf, linewidth = 0.4)
+}
+#' Figure 2: predominant vs profound categories (see 05_topics.R). A: the four categories as % of
+#' WHR funding that fiscal year; B: predominant families, % of WHR; C: profound conditions, % of
+#' WHR (CVD in red); D: female cancers, and gynecologic and reproductive conditions with osteoporosis,
+#' each facet scaled to its own series, % of WHR.
 famcol <- function(cols) rowSums(T$fcs[, cols, drop = FALSE])
 FAM <- cbind(`Female cancers` = famcol(WHR_TOPICS[group == "3 Female cancers"]$subtopic),
              `Maternal health` = famcol(WHR_TOPICS[group == "2 Maternal / pregnancy health"]$subtopic),
-             `Female-specific conditions` = famcol(WHR_TOPICS[group == "1 Female-specific conditions"]$subtopic),
+             `Gynecologic and reproductive conditions` = famcol(WHR_TOPICS[group == "Gynecologic and reproductive conditions"]$subtopic),
              `Female-predominant conditions` = famcol(intersect(T$PRED, c("Autoimmune (lupus, RA, MS, Sjogren, scleroderma)", "Osteoporosis / bone", "Thyroid", "Migraine / chronic pain / fibromyalgia", "Urinary incontinence / UTI"))))
 spA <- list(c("Predominant", "Predominant", K, "solid"), c("Profound", "Profound", RED, "solid"), c("Cross-cutting", "Cross-cutting", G, "solid"), c("Unclassified", "Unclassified", G, "dotted"))
 spB <- list(c("Female cancers", "Female cancers", K, "solid"), c("Maternal health", "Maternal health", K, "dashed"),
-            c("Female-specific conditions", "Female-specific conditions", K, "dotted"), c("Female-predominant conditions", "Female-predominant conditions", G, "solid"))
+            c("Gynecologic and reproductive conditions", "Gynecologic and reproductive conditions", K, "dotted"), c("Female-predominant conditions", "Female-predominant conditions", G, "solid"))
 spC <- list(c("Cardiovascular disease", "Cardiovascular disease", RED, "solid"), c("Diabetes / obesity", "Diabetes / obesity", G, "solid"),
             c("Depression / anxiety / PTSD / eating disorders", "Depression / anxiety", K, "dashed"), c("Alzheimer's / dementia / cognitive aging", "Alzheimer's / dementia", K, "solid"),
             if ("Osteoporosis / bone" %in% T$PROF) c("Osteoporosis / bone", "Osteoporosis / bone", G, "dashed") else c("Autoimmune (lupus, RA, MS, Sjogren, scleroderma)", "Autoimmune disease", G, "dashed"))
-pA <- panel(spA, T$fcat, T$NIH, "Share of total NIH funding, %", "A", 0.8)
-pB <- panel(spB, FAM, T$WT, "Share of WHR funding, %", "B", 3.6)
-pC <- panel(spC, T$fcs, T$WT, "Share of WHR funding, %", "C", 0.95)
-# three panels stacked vertically using base grid (no extra packages)
-png_pdf <- function(dev, file, ...) { dev(file, ...); grid::grid.newpage(); lay <- grid::grid.layout(3, 1)
-  grid::pushViewport(grid::viewport(layout = lay)); for (i in 1:3) print(list(pA, pB, pC)[[i]], vp = grid::viewport(layout.pos.row = i)); dev.off() }
-png_pdf(ragg::agg_png, out_path("Figure2_v3.png"), width = 8, height = 8.6, units = "in", res = 300)
-png_pdf(cairo_pdf, out_path("Figure2_v3.pdf"), width = 8, height = 8.6)
+pA <- panel(spA, T$fcat, T$WT, "Share of WHR funding, %", "A", 6)
+pB <- panel(spB, FAM, T$WT, "Share of WHR funding, %", "B", 5)
+pC <- panel(spC, T$fcs, T$WT, "Share of WHR funding, %", "C", 0.9)
+# Panel D small multiples. Same subtopic dollars as before (T$fs / T$WT). Breast is red;
+# menopause is the darker solid line. Osteoporosis shares the gynecologic and reproductive scale.
+# plot_in is the line-panel height inside each facet viewport, for label spacing only.
+spD_can <- list(
+  c("Ovarian cancer", "Ovarian", K, "dashed"),
+  c("Cervical cancer / HPV", "Cervical/HPV", K, "dotted"),
+  c("Uterine / endometrial cancer", "Uterine/endometrial", G, "dotdash"),
+  c("Gynecologic oncology networks (NRG/GOG) / gyn cancer general", "Gyn oncology (general)", G, "dashed"),
+  c("Breast cancer", "Breast", RED, "solid"))
+spD_fs <- list(
+  c("Infertility / ART / reproductive biology", "Infertility/ART", K, "dashed"),
+  c("Vulvovaginal / pelvic floor / gyn conditions", "Vulvovaginal/pelvic floor", G, "twodash"),
+  c("Contraception / family planning / abortion", "Contraception", K, "dotted"),
+  c("Uterine fibroids", "Fibroids", G, "dashed"),
+  c("Endometriosis / adenomyosis", "Endometriosis", K, "dotdash"),
+  c("PCOS", "PCOS", G, "dotted"),
+  c("Osteoporosis / bone", "Osteoporosis", "grey30", "longdash"),
+  c("Menopause / ovarian aging / hormone therapy", "Menopause", K, "solid"))
+stopifnot(all(vapply(c(spD_can, spD_fs), `[`, character(1), 1) %in% colnames(T$fs)))
+pD1 <- panel_facet(spD_can, T$fs, T$WT, "Share of WHR funding, %", "Female cancers", 2.84, TRUE)
+pD2 <- panel_facet(spD_fs, T$fs, T$WT, "Share of WHR funding, %", "Gynecologic and reproductive conditions and osteoporosis", 3.14, FALSE)
+# CSV keeps pipeline subtopic names and the same shares. Row order is the previous order.
+spD_csv <- list(
+  c("Breast cancer"), c("Ovarian cancer"), c("Cervical cancer / HPV"), c("Uterine / endometrial cancer"),
+  c("Gynecologic oncology networks (NRG/GOG) / gyn cancer general"),
+  c("Infertility / ART / reproductive biology"), c("Menopause / ovarian aging / hormone therapy"),
+  c("Vulvovaginal / pelvic floor / gyn conditions"), c("Contraception / family planning / abortion"),
+  c("Uterine fibroids"), c("Endometriosis / adenomyosis"), c("PCOS"), c("Osteoporosis / bone"))
+grp_of <- function(s) { g <- WHR_TOPICS[subtopic == s, group]; if (length(g)) g[[1]] else NA_character_ }
+cat_of <- function(s) if (s %in% T$PRED) "Predominant" else if (s %in% T$PROF) "Profound" else "Cross-cutting"
+dD <- rbindlist(lapply(spD_csv, function(s) data.table(
+  FY = y, subtopic = s[1], topic_group = grp_of(s[1]), category = cat_of(s[1]),
+  whr_share_pct = 100 * T$fs[, s[1]] / T$WT)))
+fwrite(dD, out_path("Figure2_v3_panelD.csv"))
+# A–C keep the previous 3.9 in row height. Panel D is two facets under that block.
+row_h <- c(3.9, 3.9, 3.9, 4.25, 4.55)
+png_pdf <- function(dev, file, ...) { dev(file, ...); grid::grid.newpage()
+  lay <- grid::grid.layout(5, 1, heights = grid::unit(row_h, "in"))
+  grid::pushViewport(grid::viewport(layout = lay))
+  for (i in seq_along(list(pA, pB, pC, pD1, pD2))) print(list(pA, pB, pC, pD1, pD2)[[i]], vp = grid::viewport(layout.pos.row = i))
+  dev.off() }
+png_pdf(ragg::agg_png, out_path("Figure2_v3.png"), width = 10.6, height = sum(row_h), units = "in", res = 300)
+png_pdf(cairo_pdf, out_path("Figure2_v3.pdf"), width = 10.6, height = sum(row_h))
 say("figures written to ", CONFIG$out_dir)

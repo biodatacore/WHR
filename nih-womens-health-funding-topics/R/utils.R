@@ -191,7 +191,7 @@ load_rows <- function(fy) {
     for (j in c("IS_NIH", "IS_RELEVENT"))   # Excel booleans come back as "TRUE"/"FALSE"
       set(d, j = j, value = ifelse(toupper(d[[j]]) == "TRUE", "True", ifelse(is.na(d[[j]]), NA, "False")))
   } else {
-    dir <- if (fy == CONFIG$api_year) file.path(CONFIG$work_dir, "2026") else raw_path(fy)
+    dir <- if (fy %in% CONFIG$api_years) file.path(CONFIG$work_dir, as.character(fy)) else raw_path(fy)
     p <- read_csv_any(file.path(dir, "prj.csv"))
     p <- p[, intersect(KEEP_COLS, names(p)), with = FALSE]
     a <- read_csv_any(file.path(dir, "abs.csv"))

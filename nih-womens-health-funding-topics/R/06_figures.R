@@ -19,7 +19,10 @@
 source("R/00_setup.R")
 source("R/topics_whr.R")
 FONT <- if (CONFIG$font %in% systemfonts::system_fonts()$family) CONFIG$font else "sans"
-RED <- CONFIG$red; INC <- CONFIG$incomplete_year
+RED <- CONFIG$red
+INC_YRS <- if (length(CONFIG$incomplete_years)) CONFIG$incomplete_years else CONFIG$incomplete_year
+INC <- max(INC_YRS)
+FIG_SERIES <- list()
 theme_min <- function(size = 9) theme_classic(base_size = size, base_family = FONT) +
   theme(axis.line = element_line(linewidth = 0.4), axis.ticks = element_line(linewidth = 0.4),
         axis.text = element_text(colour = "black", size = size), legend.text = element_text(size = size), plot.title = element_text(size = size, hjust = 0),
@@ -44,9 +47,11 @@ hatch <- function(x0, x1, h, gap = 0.12, asp = 5.6) {
   }
   rbindlist(out)
 }
-#' Overlapping bar chart: totals (grey, wide) with the WHR part (red, narrow, in front); FY2026 hatched.
+#' Overlapping bar chart: totals (grey, wide) with the WHR part (red, narrow, in front).
+#' Incomplete fiscal years are hatched and marked with an asterisk.
 bars <- function(y, tot, w, pct, ymax, step, off, legend, name) {
-  d <- data.table(FY = y, tot = tot, w = w, pct = pct, inc = y == INC); di <- d[inc == TRUE]
+  d <- data.table(FY = y, tot = tot, w = w, pct = pct, inc = y %in% INC_YRS); di <- d[inc == TRUE]
+  xlabs <- paste0("'", substr(y, 3, 4)); xlabs[y %in% INC_YRS] <- paste0(xlabs[y %in% INC_YRS], "*")
   p <- ggplot(d) +
     geom_col(aes(FY, tot, fill = "a"), width = 0.7, data = d[inc == FALSE]) +
     geom_col(aes(FY, tot), width = 0.7, data = di, fill = "white", colour = "grey45", linewidth = 0.35) +
@@ -58,11 +63,11 @@ bars <- function(y, tot, w, pct, ymax, step, off, legend, name) {
     geom_label(aes(FY, w + off, label = sprintf("%.1f%%", pct)), vjust = 0, colour = RED, size = 12 / .pt, family = FONT, data = di,
                fill = "white", label.size = 0, label.padding = unit(0.04, "lines"), label.r = unit(0, "lines")) +
     scale_fill_manual(values = c(a = "grey85", b = RED), labels = legend, name = NULL) +
-    scale_x_continuous(breaks = y, labels = c(paste0("'", substr(head(y, -1), 3, 4)), paste0("'", substr(tail(y, 1), 3, 4), "*")), expand = expansion(add = 0.6)) +
+    scale_x_continuous(breaks = y, labels = xlabs, expand = expansion(add = 0.6)) +
     scale_y_continuous(limits = c(0, ymax), breaks = seq(0, ymax, step), expand = c(0, 0)) +
     labs(x = "Fiscal year", y = "Funding ($ billions)") + theme_min(14) +
     theme(legend.position = c(0.01, 0.99), legend.justification = c(0, 1))
-  save_fig(p, name, 7.5, 4.6)
+  save_fig(p, name, if (max(y) > 2026) 8.4 else 7.5, 4.6)
 }
 
 # ---- Figure 1: NIH funding bars ------------------------------------------------------------------
@@ -102,21 +107,37 @@ theme_fig <- function(right = 250) theme_min(15) +
         legend.box.background = element_rect(fill = "white", colour = NA),
         legend.key = element_rect(fill = "white", colour = NA),
         legend.text = element_text(colour = "black", size = 12.5, family = FONT))
+x_breaks <- function(yy) seq(min(yy), max(yy) - (max(yy) - min(yy)) %% 2, by = 2)
+x_lim <- function(yy) c(min(yy) - 0.4, max(yy) + 0.5)
+inc_label <- function() if (length(INC_YRS) == 1L) sprintf("FY%d\nincomplete", INC_YRS) else sprintf("FY%d-%02d\nincomplete", min(INC_YRS), max(INC_YRS) %% 100)
+shade_inc <- function() lapply(INC_YRS, function(iy) annotate("rect", xmin = iy - 0.5, xmax = iy + 0.5, ymin = -Inf, ymax = Inf, fill = "grey92"))
 panel <- function(spec, M, den, ylab, tag, gap) {
   d <- rbindlist(lapply(spec, function(s) data.table(FY = y, v = 100 * M[, s[1]] / den, lab = s[2], col = s[3], lt = s[4], hi = FALSE)))
+  FIG_SERIES[[length(FIG_SERIES) + 1]] <<- d[, .(panel = tag, FY, series = lab, share_pct = v)]
   e <- d[FY == max(y)]; e[, ly := spread(v, gap)]
+  # a partial final year can pile several series on zero; keep those labels inside the scale
+  if (any(e$ly <= 0)) {
+    ord <- order(e$v); s <- pmax(e$v[ord], gap * 0.25)
+    for (it in 1:400) {
+      moved <- FALSE
+      for (i in 2:length(s)) if (s[i] - s[i - 1] < gap) { s[i] <- s[i - 1] + gap; moved <- TRUE }
+      if (!moved) break
+    }
+    ly2 <- numeric(nrow(e)); ly2[ord] <- s
+    set(e, j = "ly", value = ly2)
+  }
   # keep every end label inside the panel; spreading can move a label past the line's max
   ymax <- max(max(d$v) * 1.08, max(e$ly) + gap * 0.35)
   ggplot(d, aes(FY, v, group = lab)) +
-    annotate("rect", xmin = INC - 0.5, xmax = INC + 0.5, ymin = -Inf, ymax = Inf, fill = "grey92") +
+    shade_inc() +
     geom_line(aes(colour = col, linetype = lt, linewidth = col == RED)) +
-    geom_text(aes(x = INC + 0.65, y = ly, label = lab), data = e, hjust = 0, colour = "black", size = 13 / .pt, family = FONT) +
-    { if (tag == "A") annotate("text", x = INC, y = Inf, label = "FY2026\nincomplete", vjust = -0.2, size = 12 / .pt, colour = "grey35", family = FONT) } +
+    geom_text(aes(x = max(y) + 0.65, y = ly, label = lab), data = e, hjust = 0, colour = "black", size = 13 / .pt, family = FONT) +
+    { if (tag == "A") annotate("text", x = mean(INC_YRS), y = Inf, label = inc_label(), vjust = -0.2, size = 12 / .pt, colour = "grey35", family = FONT) } +
     scale_colour_identity() + scale_linetype_identity() + scale_linewidth_manual(values = c(`FALSE` = 0.75, `TRUE` = 1.1), guide = "none") +
-    scale_x_continuous(breaks = seq(2013, 2025, 2)) +
-    scale_y_continuous(limits = c(0, ymax), expand = c(0, 0)) + coord_cartesian(xlim = c(2012.6, 2026.5), expand = FALSE, clip = "off") +
-    labs(x = "Fiscal year", y = ylab, tag = tag) + theme_fig(250) +
-    annotate("segment", x = 2012.6, xend = INC + 0.5, y = -Inf, yend = -Inf, linewidth = 0.4)
+    scale_x_continuous(breaks = x_breaks(y)) +
+    scale_y_continuous(limits = c(0, ymax), expand = c(0, 0)) + coord_cartesian(xlim = x_lim(y), expand = FALSE, clip = "off") +
+    labs(x = "Fiscal year", y = ylab, tag = tag) + theme_fig(if (max(y) > 2026) 320 else 250) +
+    annotate("segment", x = min(y) - 0.4, xend = max(y) + 0.5, y = -Inf, yend = -Inf, linewidth = 0.4)
 }
 #' One facet of panel D. Own y-axis. End labels are repelled with `spread` so they do not
 #' overlap. `plot_in` is the line-panel height used to pick that gap. `show_tag` is FALSE on
@@ -128,6 +149,7 @@ panel_facet <- function(spec, M, den, ylab, title, plot_in, show_tag) {
   e <- d[FY == max(y)]
   ymax0 <- max(d$v) * 1.1
   gap <- max(0.12, (22 / 72) * ymax0 / plot_in)
+  FIG_SERIES[[length(FIG_SERIES) + 1]] <<- d[, .(panel = "D", FY, series = lab, share_pct = v)]
   e[, ly := spread(v, gap)]
   if (any(e$ly <= 0)) {
     ord <- order(e$v); s <- pmax(e$v[ord], gap * 0.25)
@@ -140,21 +162,21 @@ panel_facet <- function(spec, M, den, ylab, title, plot_in, show_tag) {
     set(e, j = "ly", value = ly2)
   }
   ymax <- max(ymax0, max(e$ly) + gap * 0.55)
-  e[, `:=`(x0 = max(y), x1 = INC + 0.5)]
+  e[, `:=`(x0 = max(y), x1 = max(y) + 0.5)]
   ggplot(d, aes(FY, v, group = lab)) +
-    annotate("rect", xmin = INC - 0.5, xmax = INC + 0.5, ymin = -Inf, ymax = Inf, fill = "grey92") +
+    shade_inc() +
     geom_line(aes(colour = col, linetype = lt, linewidth = hi)) +
     geom_segment(aes(x = x0, y = v, xend = x1, yend = ly, colour = col), data = e[abs(ly - v) > gap * 0.2], linewidth = 0.35, inherit.aes = FALSE) +
-    geom_text(aes(x = INC + 0.65, y = ly, label = lab), data = e, hjust = 0, colour = "black", size = 13 / .pt, family = FONT) +
+    geom_text(aes(x = max(y) + 0.65, y = ly, label = lab), data = e, hjust = 0, colour = "black", size = 13 / .pt, family = FONT) +
     scale_colour_identity() + scale_linetype_identity() +
     scale_linewidth_manual(values = c(`FALSE` = 0.8, `TRUE` = 1.35), guide = "none") +
-    scale_x_continuous(breaks = seq(2013, 2025, 2)) +
+    scale_x_continuous(breaks = x_breaks(y)) +
     scale_y_continuous(limits = c(0, ymax), expand = c(0, 0)) +
-    coord_cartesian(xlim = c(2012.6, 2026.5), expand = FALSE, clip = "off") +
-    labs(x = "Fiscal year", y = ylab, title = title, tag = "D") + theme_fig(250) +
+    coord_cartesian(xlim = x_lim(y), expand = FALSE, clip = "off") +
+    labs(x = "Fiscal year", y = ylab, title = title, tag = "D") + theme_fig(if (max(y) > 2026) 320 else 250) +
     theme(plot.title = element_text(size = 15, family = FONT, colour = "black", face = "plain", hjust = 0, margin = margin(l = 2, b = 2)),
           plot.tag = element_text(face = "bold", size = 18, family = FONT, colour = if (show_tag) "black" else "white", margin = margin(r = 14, b = 8, l = 2, t = 0))) +
-    annotate("segment", x = 2012.6, xend = INC + 0.5, y = -Inf, yend = -Inf, linewidth = 0.4)
+    annotate("segment", x = min(y) - 0.4, xend = max(y) + 0.5, y = -Inf, yend = -Inf, linewidth = 0.4)
 }
 #' Figure 2: predominant vs profound categories (see 05_topics.R). A: the four categories as % of
 #' WHR funding that fiscal year; B: predominant families, % of WHR; C: profound conditions, % of
@@ -215,6 +237,10 @@ png_pdf <- function(dev, file, ...) { dev(file, ...); grid::grid.newpage()
   grid::pushViewport(grid::viewport(layout = lay))
   for (i in seq_along(list(pA, pB, pC, pD1, pD2))) print(list(pA, pB, pC, pD1, pD2)[[i]], vp = grid::viewport(layout.pos.row = i))
   dev.off() }
-png_pdf(ragg::agg_png, out_path("Figure2_v3.png"), width = 10.6, height = sum(row_h), units = "in", res = 300)
-png_pdf(cairo_pdf, out_path("Figure2_v3.pdf"), width = 10.6, height = sum(row_h))
+fig_w <- 10.6
+png_pdf(ragg::agg_png, out_path("Figure2_v3.png"), width = fig_w, height = sum(row_h), units = "in", res = 300)
+png_pdf(cairo_pdf, out_path("Figure2_v3.pdf"), width = fig_w, height = sum(row_h))
+fwrite(data.table(FY = Y$FY, nih_projects = Y$nih_projects, nih_B = Y$nih_B, whr_n = Y$v3_n, whr_B = Y$v3_B, whr_pct = Y$v3_pct,
+                  incomplete = Y$FY %in% INC_YRS), out_path("figure1_values.csv"))
+fwrite(rbindlist(FIG_SERIES), out_path("figure2_values.csv"))
 say("figures written to ", CONFIG$out_dir)

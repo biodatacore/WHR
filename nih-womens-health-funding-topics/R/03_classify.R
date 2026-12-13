@@ -195,7 +195,7 @@ features <- v11_features; assign_tiers <- v11_assign_tiers; yearly <- v10_yearly
 # A. WHR tiers
 # ======================================================================================
 for (m in pmap_years(CONFIG$years, year_features)) say(m)
-X <- assign_tiers(rbindlist(lapply(CONFIG$years, function(y) readRDS(work_path("whr", sprintf("feat_%d.rds", y))))))
+X <- assign_tiers(rbindlist(lapply(CONFIG$years, function(y) readRDS(work_path("whr", sprintf("feat_%d.rds", y)))), use.names = TRUE))
 zrows <- setNames(lapply(CONFIG$zfix_years, function(y) readRDS(work_path("proj", sprintf("zfix_rows_%d.rds", y)))), CONFIG$zfix_years)
 yy <- yearly(X, zrows)
 saveRDS(X, work_path("whr", "tiers.rds"))

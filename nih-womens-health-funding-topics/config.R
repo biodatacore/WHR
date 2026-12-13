@@ -19,11 +19,19 @@ CONFIG <- list(
 
   # ---- fiscal years (S1). FY2026 is INCOMPLETE. data/shipped and the v10 estimates use
   #      the 2026-10-31 RePORTER freeze (869,672 project-years). ---------------------------
-  years           = 2013:2026,
+  # Optional env overrides (default = the published window). WHR_YEAR_END extends the last
+  # fiscal year. WHR_API_YEARS is the comma-separated list fetched from RePORTER API v2.
+  # WHR_INCOMPLETE_YEARS is the comma-separated list drawn as incomplete (hatched / shaded).
+  # WHR_API_FREEZE (YYYY-MM-DD), when set, keeps API records with date_added on or before
+  # that day. The API has no as-of snapshot, so field values are those at pull time.
+  years           = 2013:as.integer(Sys.getenv("WHR_YEAR_END", "2026")),
   committee_years = 2013:2023,   # years with committee workbooks (and committee labels)
   exporter_years  = 2024:2025,   # ExPORTER CSV years
   api_year        = 2026,        # fetched from RePORTER API v2
+  api_years       = as.integer(strsplit(Sys.getenv("WHR_API_YEARS", "2026"), ",", fixed = TRUE)[[1]]),
   incomplete_year = 2026,
+  incomplete_years = as.integer(strsplit(Sys.getenv("WHR_INCOMPLETE_YEARS", "2026"), ",", fixed = TRUE)[[1]]),
+  api_freeze      = Sys.getenv("WHR_API_FREEZE", ""),
   zfix_years      = c(2020, 2024),  # years whose intramural abstracts were missing (S2.4)
 
   # ---- RePORTER API v2 (S2.3, S2.4) ---------------------------------------------------------

@@ -1,0 +1,196 @@
+FY,subtopic,topic_group,category,whr_share_pct
+2013,Breast cancer,3 Female cancers,Predominant,20.8643938460535
+2014,Breast cancer,3 Female cancers,Predominant,20.9962843084818
+2015,Breast cancer,3 Female cancers,Predominant,21.1309684848825
+2016,Breast cancer,3 Female cancers,Predominant,20.7379026792506
+2017,Breast cancer,3 Female cancers,Predominant,20.0553708141101
+2018,Breast cancer,3 Female cancers,Predominant,19.9072110928931
+2019,Breast cancer,3 Female cancers,Predominant,18.1569927720373
+2020,Breast cancer,3 Female cancers,Predominant,17.9635681799539
+2021,Breast cancer,3 Female cancers,Predominant,15.8379255711013
+2022,Breast cancer,3 Female cancers,Predominant,15.6447953237402
+2023,Breast cancer,3 Female cancers,Predominant,15.6137020618895
+2024,Breast cancer,3 Female cancers,Predominant,14.5653586133751
+2025,Breast cancer,3 Female cancers,Predominant,15.0123010585052
+2026,Breast cancer,3 Female cancers,Predominant,13.9612535956124
+2027,Breast cancer,3 Female cancers,Predominant,9.32282494087778
+2013,Ovarian cancer,3 Female cancers,Predominant,5.00917788404495
+2014,Ovarian cancer,3 Female cancers,Predominant,5.59586307845629
+2015,Ovarian cancer,3 Female cancers,Predominant,4.97556069840488
+2016,Ovarian cancer,3 Female cancers,Predominant,5.91100649333566
+2017,Ovarian cancer,3 Female cancers,Predominant,6.17077310442713
+2018,Ovarian cancer,3 Female cancers,Predominant,6.02029749015996
+2019,Ovarian cancer,3 Female cancers,Predominant,5.62551473343742
+2020,Ovarian cancer,3 Female cancers,Predominant,5.63017105691334
+2021,Ovarian cancer,3 Female cancers,Predominant,5.20617404147785
+2022,Ovarian cancer,3 Female cancers,Predominant,4.76057173416094
+2023,Ovarian cancer,3 Female cancers,Predominant,4.74848936091762
+2024,Ovarian cancer,3 Female cancers,Predominant,4.57328576840107
+2025,Ovarian cancer,3 Female cancers,Predominant,4.3173489103967
+2026,Ovarian cancer,3 Female cancers,Predominant,3.73296117965205
+2027,Ovarian cancer,3 Female cancers,Predominant,0
+2013,Cervical cancer / HPV,3 Female cancers,Predominant,2.58252881336098
+2014,Cervical cancer / HPV,3 Female cancers,Predominant,2.71274117867598
+2015,Cervical cancer / HPV,3 Female cancers,Predominant,2.65876853388071
+2016,Cervical cancer / HPV,3 Female cancers,Predominant,2.93388250445669
+2017,Cervical cancer / HPV,3 Female cancers,Predominant,3.53776921698219
+2018,Cervical cancer / HPV,3 Female cancers,Predominant,2.96513798733757
+2019,Cervical cancer / HPV,3 Female cancers,Predominant,3.24412624503652
+2020,Cervical cancer / HPV,3 Female cancers,Predominant,3.36835936115429
+2021,Cervical cancer / HPV,3 Female cancers,Predominant,3.68640794013428
+2022,Cervical cancer / HPV,3 Female cancers,Predominant,4.17132325244341
+2023,Cervical cancer / HPV,3 Female cancers,Predominant,4.28073485725163
+2024,Cervical cancer / HPV,3 Female cancers,Predominant,3.91852302902599
+2025,Cervical cancer / HPV,3 Female cancers,Predominant,3.65854507549408
+2026,Cervical cancer / HPV,3 Female cancers,Predominant,2.70096252556154
+2027,Cervical cancer / HPV,3 Female cancers,Predominant,0
+2013,Uterine / endometrial cancer,3 Female cancers,Predominant,0.79562902996476
+2014,Uterine / endometrial cancer,3 Female cancers,Predominant,1.0793154308706
+2015,Uterine / endometrial cancer,3 Female cancers,Predominant,1.24733902183338
+2016,Uterine / endometrial cancer,3 Female cancers,Predominant,1.03562522591103
+2017,Uterine / endometrial cancer,3 Female cancers,Predominant,0.92404578873652
+2018,Uterine / endometrial cancer,3 Female cancers,Predominant,0.979622090624215
+2019,Uterine / endometrial cancer,3 Female cancers,Predominant,0.770288835556697
+2020,Uterine / endometrial cancer,3 Female cancers,Predominant,0.975606278885211
+2021,Uterine / endometrial cancer,3 Female cancers,Predominant,0.677107965988483
+2022,Uterine / endometrial cancer,3 Female cancers,Predominant,0.709147125324041
+2023,Uterine / endometrial cancer,3 Female cancers,Predominant,0.815840664391969
+2024,Uterine / endometrial cancer,3 Female cancers,Predominant,0.865630157973943
+2025,Uterine / endometrial cancer,3 Female cancers,Predominant,1.14255170813693
+2026,Uterine / endometrial cancer,3 Female cancers,Predominant,1.05193906856616
+2027,Uterine / endometrial cancer,3 Female cancers,Predominant,1.72198982690194
+2013,Gynecologic oncology networks (NRG/GOG) / gyn cancer general,3 Female cancers,Predominant,0.877247568390077
+2014,Gynecologic oncology networks (NRG/GOG) / gyn cancer general,3 Female cancers,Predominant,1.71271413551467
+2015,Gynecologic oncology networks (NRG/GOG) / gyn cancer general,3 Female cancers,Predominant,1.77954245084486
+2016,Gynecologic oncology networks (NRG/GOG) / gyn cancer general,3 Female cancers,Predominant,1.52692861377428
+2017,Gynecologic oncology networks (NRG/GOG) / gyn cancer general,3 Female cancers,Predominant,1.41659483838794
+2018,Gynecologic oncology networks (NRG/GOG) / gyn cancer general,3 Female cancers,Predominant,1.44592348327015
+2019,Gynecologic oncology networks (NRG/GOG) / gyn cancer general,3 Female cancers,Predominant,1.0744455878441
+2020,Gynecologic oncology networks (NRG/GOG) / gyn cancer general,3 Female cancers,Predominant,1.13128679413142
+2021,Gynecologic oncology networks (NRG/GOG) / gyn cancer general,3 Female cancers,Predominant,0.98507480029316
+2022,Gynecologic oncology networks (NRG/GOG) / gyn cancer general,3 Female cancers,Predominant,1.02354145918497
+2023,Gynecologic oncology networks (NRG/GOG) / gyn cancer general,3 Female cancers,Predominant,1.12793802392429
+2024,Gynecologic oncology networks (NRG/GOG) / gyn cancer general,3 Female cancers,Predominant,1.11263550891625
+2025,Gynecologic oncology networks (NRG/GOG) / gyn cancer general,3 Female cancers,Predominant,1.1370002255557
+2026,Gynecologic oncology networks (NRG/GOG) / gyn cancer general,3 Female cancers,Predominant,1.0686085631264
+2027,Gynecologic oncology networks (NRG/GOG) / gyn cancer general,3 Female cancers,Predominant,0
+2013,Infertility / ART / reproductive biology,Gynecologic and reproductive conditions,Predominant,2.52762040443888
+2014,Infertility / ART / reproductive biology,Gynecologic and reproductive conditions,Predominant,2.48923773040649
+2015,Infertility / ART / reproductive biology,Gynecologic and reproductive conditions,Predominant,2.42263478443498
+2016,Infertility / ART / reproductive biology,Gynecologic and reproductive conditions,Predominant,2.45411107912709
+2017,Infertility / ART / reproductive biology,Gynecologic and reproductive conditions,Predominant,2.4775050086422
+2018,Infertility / ART / reproductive biology,Gynecologic and reproductive conditions,Predominant,2.61629682509323
+2019,Infertility / ART / reproductive biology,Gynecologic and reproductive conditions,Predominant,2.54679229294165
+2020,Infertility / ART / reproductive biology,Gynecologic and reproductive conditions,Predominant,2.59845484553837
+2021,Infertility / ART / reproductive biology,Gynecologic and reproductive conditions,Predominant,2.66196418901018
+2022,Infertility / ART / reproductive biology,Gynecologic and reproductive conditions,Predominant,2.3959660301728
+2023,Infertility / ART / reproductive biology,Gynecologic and reproductive conditions,Predominant,2.6296935441914
+2024,Infertility / ART / reproductive biology,Gynecologic and reproductive conditions,Predominant,2.81771879474442
+2025,Infertility / ART / reproductive biology,Gynecologic and reproductive conditions,Predominant,2.59791281784795
+2026,Infertility / ART / reproductive biology,Gynecologic and reproductive conditions,Predominant,2.78672701212108
+2027,Infertility / ART / reproductive biology,Gynecologic and reproductive conditions,Predominant,13.9474102747519
+2013,Menopause / ovarian aging / hormone therapy,Gynecologic and reproductive conditions,Predominant,2.13105009169494
+2014,Menopause / ovarian aging / hormone therapy,Gynecologic and reproductive conditions,Predominant,1.91494465805393
+2015,Menopause / ovarian aging / hormone therapy,Gynecologic and reproductive conditions,Predominant,1.88630912720231
+2016,Menopause / ovarian aging / hormone therapy,Gynecologic and reproductive conditions,Predominant,1.99025468386138
+2017,Menopause / ovarian aging / hormone therapy,Gynecologic and reproductive conditions,Predominant,2.23576661856283
+2018,Menopause / ovarian aging / hormone therapy,Gynecologic and reproductive conditions,Predominant,1.87282495065272
+2019,Menopause / ovarian aging / hormone therapy,Gynecologic and reproductive conditions,Predominant,1.96580747981924
+2020,Menopause / ovarian aging / hormone therapy,Gynecologic and reproductive conditions,Predominant,1.62932816029598
+2021,Menopause / ovarian aging / hormone therapy,Gynecologic and reproductive conditions,Predominant,1.64837987195744
+2022,Menopause / ovarian aging / hormone therapy,Gynecologic and reproductive conditions,Predominant,1.69288274675325
+2023,Menopause / ovarian aging / hormone therapy,Gynecologic and reproductive conditions,Predominant,1.5855020316571
+2024,Menopause / ovarian aging / hormone therapy,Gynecologic and reproductive conditions,Predominant,1.65501524741505
+2025,Menopause / ovarian aging / hormone therapy,Gynecologic and reproductive conditions,Predominant,1.95121399810971
+2026,Menopause / ovarian aging / hormone therapy,Gynecologic and reproductive conditions,Predominant,2.51857446953405
+2027,Menopause / ovarian aging / hormone therapy,Gynecologic and reproductive conditions,Predominant,6.6569867876098
+2013,Vulvovaginal / pelvic floor / gyn conditions,Gynecologic and reproductive conditions,Predominant,2.34087247373544
+2014,Vulvovaginal / pelvic floor / gyn conditions,Gynecologic and reproductive conditions,Predominant,2.48462569870558
+2015,Vulvovaginal / pelvic floor / gyn conditions,Gynecologic and reproductive conditions,Predominant,2.2993960373795
+2016,Vulvovaginal / pelvic floor / gyn conditions,Gynecologic and reproductive conditions,Predominant,2.20846802748753
+2017,Vulvovaginal / pelvic floor / gyn conditions,Gynecologic and reproductive conditions,Predominant,1.78060198815248
+2018,Vulvovaginal / pelvic floor / gyn conditions,Gynecologic and reproductive conditions,Predominant,1.88310188962849
+2019,Vulvovaginal / pelvic floor / gyn conditions,Gynecologic and reproductive conditions,Predominant,1.48486599078745
+2020,Vulvovaginal / pelvic floor / gyn conditions,Gynecologic and reproductive conditions,Predominant,1.6235466868128
+2021,Vulvovaginal / pelvic floor / gyn conditions,Gynecologic and reproductive conditions,Predominant,1.59708330081254
+2022,Vulvovaginal / pelvic floor / gyn conditions,Gynecologic and reproductive conditions,Predominant,1.60694077825098
+2023,Vulvovaginal / pelvic floor / gyn conditions,Gynecologic and reproductive conditions,Predominant,1.42385461881505
+2024,Vulvovaginal / pelvic floor / gyn conditions,Gynecologic and reproductive conditions,Predominant,1.63565225694521
+2025,Vulvovaginal / pelvic floor / gyn conditions,Gynecologic and reproductive conditions,Predominant,1.68366745549607
+2026,Vulvovaginal / pelvic floor / gyn conditions,Gynecologic and reproductive conditions,Predominant,2.21417997728334
+2027,Vulvovaginal / pelvic floor / gyn conditions,Gynecologic and reproductive conditions,Predominant,4.1509514263445
+2013,Contraception / family planning / abortion,Gynecologic and reproductive conditions,Predominant,0.8697092108798
+2014,Contraception / family planning / abortion,Gynecologic and reproductive conditions,Predominant,1.09141797481179
+2015,Contraception / family planning / abortion,Gynecologic and reproductive conditions,Predominant,1.11688358040867
+2016,Contraception / family planning / abortion,Gynecologic and reproductive conditions,Predominant,1.17655329925295
+2017,Contraception / family planning / abortion,Gynecologic and reproductive conditions,Predominant,0.949634509926596
+2018,Contraception / family planning / abortion,Gynecologic and reproductive conditions,Predominant,1.13829463388496
+2019,Contraception / family planning / abortion,Gynecologic and reproductive conditions,Predominant,1.22917911679463
+2020,Contraception / family planning / abortion,Gynecologic and reproductive conditions,Predominant,1.11543229692327
+2021,Contraception / family planning / abortion,Gynecologic and reproductive conditions,Predominant,1.12780705683444
+2022,Contraception / family planning / abortion,Gynecologic and reproductive conditions,Predominant,1.11224981535069
+2023,Contraception / family planning / abortion,Gynecologic and reproductive conditions,Predominant,1.09824830960356
+2024,Contraception / family planning / abortion,Gynecologic and reproductive conditions,Predominant,1.26432636529332
+2025,Contraception / family planning / abortion,Gynecologic and reproductive conditions,Predominant,1.06032563509647
+2026,Contraception / family planning / abortion,Gynecologic and reproductive conditions,Predominant,0.862940917158437
+2027,Contraception / family planning / abortion,Gynecologic and reproductive conditions,Predominant,0
+2013,Uterine fibroids,Gynecologic and reproductive conditions,Predominant,0.641288791805357
+2014,Uterine fibroids,Gynecologic and reproductive conditions,Predominant,0.636289879973741
+2015,Uterine fibroids,Gynecologic and reproductive conditions,Predominant,0.531664240488866
+2016,Uterine fibroids,Gynecologic and reproductive conditions,Predominant,0.696508714656454
+2017,Uterine fibroids,Gynecologic and reproductive conditions,Predominant,0.653652637474882
+2018,Uterine fibroids,Gynecologic and reproductive conditions,Predominant,0.689944239795314
+2019,Uterine fibroids,Gynecologic and reproductive conditions,Predominant,0.77296523368828
+2020,Uterine fibroids,Gynecologic and reproductive conditions,Predominant,0.739788037756679
+2021,Uterine fibroids,Gynecologic and reproductive conditions,Predominant,0.741155097313546
+2022,Uterine fibroids,Gynecologic and reproductive conditions,Predominant,0.652889636100613
+2023,Uterine fibroids,Gynecologic and reproductive conditions,Predominant,0.628358407904375
+2024,Uterine fibroids,Gynecologic and reproductive conditions,Predominant,0.571184697150373
+2025,Uterine fibroids,Gynecologic and reproductive conditions,Predominant,0.632830394152074
+2026,Uterine fibroids,Gynecologic and reproductive conditions,Predominant,0.591763941250819
+2027,Uterine fibroids,Gynecologic and reproductive conditions,Predominant,3.73722231709861
+2013,Endometriosis / adenomyosis,Gynecologic and reproductive conditions,Predominant,0.279596646443411
+2014,Endometriosis / adenomyosis,Gynecologic and reproductive conditions,Predominant,0.286345385246508
+2015,Endometriosis / adenomyosis,Gynecologic and reproductive conditions,Predominant,0.280365081741714
+2016,Endometriosis / adenomyosis,Gynecologic and reproductive conditions,Predominant,0.286288990678391
+2017,Endometriosis / adenomyosis,Gynecologic and reproductive conditions,Predominant,0.182610914780812
+2018,Endometriosis / adenomyosis,Gynecologic and reproductive conditions,Predominant,0.212392564286366
+2019,Endometriosis / adenomyosis,Gynecologic and reproductive conditions,Predominant,0.301990396926507
+2020,Endometriosis / adenomyosis,Gynecologic and reproductive conditions,Predominant,0.334324847335525
+2021,Endometriosis / adenomyosis,Gynecologic and reproductive conditions,Predominant,0.384046275896317
+2022,Endometriosis / adenomyosis,Gynecologic and reproductive conditions,Predominant,0.455598121427833
+2023,Endometriosis / adenomyosis,Gynecologic and reproductive conditions,Predominant,0.47700827400398
+2024,Endometriosis / adenomyosis,Gynecologic and reproductive conditions,Predominant,0.530835715462479
+2025,Endometriosis / adenomyosis,Gynecologic and reproductive conditions,Predominant,0.622763778871844
+2026,Endometriosis / adenomyosis,Gynecologic and reproductive conditions,Predominant,0.68793565407846
+2027,Endometriosis / adenomyosis,Gynecologic and reproductive conditions,Predominant,0
+2013,PCOS,Gynecologic and reproductive conditions,Predominant,0.360279559679923
+2014,PCOS,Gynecologic and reproductive conditions,Predominant,0.262650456711252
+2015,PCOS,Gynecologic and reproductive conditions,Predominant,0.335864119940625
+2016,PCOS,Gynecologic and reproductive conditions,Predominant,0.347000444012851
+2017,PCOS,Gynecologic and reproductive conditions,Predominant,0.3325330013546
+2018,PCOS,Gynecologic and reproductive conditions,Predominant,0.334258823828143
+2019,PCOS,Gynecologic and reproductive conditions,Predominant,0.293681551778633
+2020,PCOS,Gynecologic and reproductive conditions,Predominant,0.266791193718025
+2021,PCOS,Gynecologic and reproductive conditions,Predominant,0.213706923429153
+2022,PCOS,Gynecologic and reproductive conditions,Predominant,0.190498720012639
+2023,PCOS,Gynecologic and reproductive conditions,Predominant,0.206502251107282
+2024,PCOS,Gynecologic and reproductive conditions,Predominant,0.192896849836018
+2025,PCOS,Gynecologic and reproductive conditions,Predominant,0.224124428446472
+2026,PCOS,Gynecologic and reproductive conditions,Predominant,0.333119281246596
+2027,PCOS,Gynecologic and reproductive conditions,Predominant,0
+2013,Osteoporosis / bone,4 Female-predominant conditions,Predominant,0.938086585199456
+2014,Osteoporosis / bone,4 Female-predominant conditions,Predominant,0.894629218549879
+2015,Osteoporosis / bone,4 Female-predominant conditions,Predominant,0.901465776471535
+2016,Osteoporosis / bone,4 Female-predominant conditions,Predominant,0.796540480510262
+2017,Osteoporosis / bone,4 Female-predominant conditions,Predominant,0.936414430453264
+2018,Osteoporosis / bone,4 Female-predominant conditions,Predominant,1.33593818628651
+2019,Osteoporosis / bone,4 Female-predominant conditions,Predominant,0.884393736247864
+2020,Osteoporosis / bone,4 Female-predominant conditions,Predominant,1.22760512037923
+2021,Osteoporosis / bone,4 Female-predominant conditions,Predominant,0.889234400841811
+2022,Osteoporosis / bone,4 Female-predominant conditions,Predominant,1.03266461285037
+2023,Osteoporosis / bone,4 Female-predominant conditions,Predominant,0.928380871861306
+2024,Osteoporosis / bone,4 Female-predominant conditions,Predominant,0.938139003637081
+2025,Osteoporosis / bone,4 Female-predominant conditions,Predominant,0.732858966279338
+2026,Osteoporosis / bone,4 Female-predominant conditions,Predominant,0.790713578578399
+2027,Osteoporosis / bone,4 Female-predominant conditions,Predominant,0

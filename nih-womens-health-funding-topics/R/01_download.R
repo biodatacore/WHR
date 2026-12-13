@@ -14,6 +14,9 @@
 #'
 #' USAGE    Rscript R/01_download.R            # offline: check raw files, rebuild FY2026 CSVs
 #'          Rscript R/01_download.R --fetch    # also download anything missing from the API
+#'          Rscript R/01_download.R --fetch --api-only
+#'            # fiscal years in WHR_API_YEARS only; skip the intramural step and the raw-file check.
+#'            # WHR_API_FREEZE=YYYY-MM-DD keeps records with date_added on or before that day.
 #'
 #' INPUTS   raw_dir/2026/raw/*.json (offline), raw_dir/zfix/api_z.json
 #' OUTPUTS  work_dir/2026/prj.csv, work_dir/2026/abs.csv; with --fetch also
@@ -45,14 +48,29 @@ api_post <- function(body, tries = 5) {
   stop("API request failed repeatedly")
 }
 
+#' Criteria for one agency in one fiscal year. A freeze date, when set, keeps records whose
+#' date_added is on or before that day. RePORTER has no as-of snapshot: dollars and text are
+#' the values at pull time, and records added later are omitted.
+api_criteria <- function(fy, agency) {
+  crit <- list(fiscal_years = list(as.integer(fy)), agencies = list(agency))
+  if (nzchar(CONFIG$api_freeze)) crit$date_added <- list(from_date = "", to_date = CONFIG$api_freeze)
+  crit
+}
+
+#' Drop investigator, officer, organization and location fields before the JSON is written.
+deidentify_results <- function(res) {
+  drop <- c("contact_pi_name", "principal_investigators", "program_officers", "organization", "cong_dist", "geo_lat_lon")
+  lapply(res, function(r) { r[drop] <- NULL; r })
+}
+
 #' S2.3: per-agency record counts, then every page per agency (agencies already saved are skipped).
-fetch_fy2026 <- function() {
-  dir.create(raw_path(2026, "raw"), recursive = TRUE, showWarnings = FALSE)
-  cnt_f <- raw_path(2026, "counts.json")
+fetch_api_year <- function(fy) {
+  dir.create(raw_path(fy, "raw"), recursive = TRUE, showWarnings = FALSE)
+  cnt_f <- raw_path(fy, "counts.json")
   if (!file.exists(cnt_f)) {
     cnt <- list()
     for (a in CONFIG$api_agencies) {
-      j <- api_post(list(criteria = list(fiscal_years = list(2026), agencies = list(a)), limit = 1))
+      j <- api_post(list(criteria = api_criteria(fy, a), limit = 1))
       cnt[[a]] <- j$meta$total
       Sys.sleep(CONFIG$api_sleep_s)
     }
@@ -60,19 +78,25 @@ fetch_fy2026 <- function() {
   }
   cnt <- jsonlite::fromJSON(cnt_f)
   for (a in names(cnt)) {
-    n <- cnt[[a]]; f <- raw_path(2026, "raw", paste0(a, ".json"))
+    n <- cnt[[a]]; f <- raw_path(fy, "raw", paste0(a, ".json"))
     if (is.null(n) || n == 0 || file.exists(f)) next
+    if (n > 14999) stop("Agency ", a, " FY", fy, " has ", n, " records; the API offset limit is 14999")
     res <- list(); off <- 0
     while (off < n) {
-      j <- api_post(list(criteria = list(fiscal_years = list(2026), agencies = list(a)), limit = CONFIG$api_page,
+      j <- api_post(list(criteria = api_criteria(fy, a), limit = CONFIG$api_page,
                          offset = off, sort_field = "appl_id", sort_order = "asc"))
       res <- c(res, j$results); off <- off + CONFIG$api_page
       Sys.sleep(CONFIG$api_sleep_s)
     }
-    jsonlite::write_json(list(agency = a, meta_total = n, results = res), f, auto_unbox = TRUE, null = "null", digits = NA)
-    say(a, ": ", n, " expected, ", length(res), " saved")
+    jsonlite::write_json(list(agency = a, meta_total = n, results = deidentify_results(res)), f, auto_unbox = TRUE, null = "null", digits = NA)
+    say("FY", fy, " ", a, ": ", n, " expected, ", length(res), " saved")
   }
 }
+
+fetch_api_years <- function() for (fy in CONFIG$api_years) fetch_api_year(fy)
+
+#' The published fetch is fiscal year 2026 with no date bound.
+fetch_fy2026 <- function() fetch_api_year(2026)
 
 #' S2.4: application IDs of Z-activity rows in FY2020 and FY2024, 500 IDs per request.
 #' Needs the FY2020 workbook and the FY2024 ExPORTER CSVs.
@@ -102,8 +126,8 @@ fetch_intramural <- function() {
 #' uses). Component (sub-project) records carry their award amount in TOTAL_COST_SUB_PROJECT,
 #' parents in TOTAL_COST, mirroring ExPORTER so the dollar rule of S3.2 applies unchanged.
 #' Abstracts go to a separate abs.csv, written only for non-empty abstracts.
-build_fy2026_csv <- function() {
-  files <- sort(Sys.glob(raw_path(2026, "raw", "*.json")), method = "radix")   # byte order
+build_fy_csv <- function(fy) {
+  files <- sort(Sys.glob(raw_path(fy, "raw", "*.json")), method = "radix")   # byte order
   nz <- function(v) if (is.null(v)) NA else v
   rows <- vector("list", length(files)); ab <- vector("list", length(files))
   for (k in seq_along(files)) {
@@ -125,9 +149,11 @@ build_fy2026_csv <- function() {
     rm(R); gc(verbose = FALSE)
   }
   P <- rbindlist(rows); A <- rbindlist(ab)
-  fwrite(P, work_path("2026", "prj.csv")); fwrite(A, work_path("2026", "abs.csv"))
-  say("FY2026 rows ", nrow(P), ", abstracts ", nrow(A))
+  fwrite(P, work_path(as.character(fy), "prj.csv")); fwrite(A, work_path(as.character(fy), "abs.csv"))
+  say("FY", fy, " rows ", nrow(P), ", abstracts ", nrow(A))
 }
+
+build_fy2026_csv <- function() build_fy_csv(2026)
 
 #' List every raw input and stop with a clear message if one is missing.
 check_raw <- function() {
@@ -140,6 +166,33 @@ check_raw <- function() {
   say("all raw inputs present")
 }
 
-if ("--fetch" %in% args) { fetch_fy2026(); fetch_intramural() }
-check_raw()
-build_fy2026_csv()
+if (sys.nframe() == 0L) {
+  api_only <- "--api-only" %in% args
+  t_start <- Sys.time()
+  if ("--fetch" %in% args) {
+    fetch_api_years()
+    if (!api_only) fetch_intramural()
+  }
+  if (api_only) {
+    for (fy in CONFIG$api_years) build_fy_csv(fy)
+    log <- c(
+      paste("pull_started_utc", format(t_start, "%Y-%m-%dT%H:%M:%SZ", tz = "UTC")),
+      paste("pull_finished_utc", format(Sys.time(), "%Y-%m-%dT%H:%M:%SZ", tz = "UTC")),
+      paste("freeze_date_added_to", if (nzchar(CONFIG$api_freeze)) CONFIG$api_freeze else "none"),
+      paste("note", "RePORTER has no as-of snapshot. date_added on or before the freeze day is kept. Field values are those returned at pull time."),
+      paste("api_years", paste(CONFIG$api_years, collapse = ",")))
+    for (fy in CONFIG$api_years) {
+      cnt <- unlist(jsonlite::fromJSON(raw_path(fy, "counts.json")))
+      ncsv <- nrow(data.table::fread(work_path(as.character(fy), "prj.csv"), select = 1L))
+      log <- c(log, paste("fy", fy, "agency_list_meta_sum", sum(cnt), "csv_rows", ncsv))
+      j <- api_post(list(criteria = list(fiscal_years = list(as.integer(fy)),
+        date_added = if (nzchar(CONFIG$api_freeze)) list(from_date = "", to_date = CONFIG$api_freeze) else NULL), limit = 1))
+      log <- c(log, paste("fy", fy, "all_agencies_meta_total", j$meta$total))
+    }
+    writeLines(log, raw_path("pull_log.txt"))
+    say("pull log written")
+  } else {
+    check_raw()
+    build_fy2026_csv()
+  }
+}
